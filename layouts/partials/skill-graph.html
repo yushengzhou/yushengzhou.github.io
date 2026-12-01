@@ -17,13 +17,7 @@
     {{ range $projects }}
       {{ if in .page.Params.skills $sk.id }}{{ $s.Add "users" (slice .) }}{{ $s.Add "edges" 1 }}{{ end }}
     {{ end }}
-    {{ $s.Set "use" "earlier" }}
-    {{ range $s.Get "users" }}
-      {{ $end := string .page.Params.end }}
-      {{ if not $end }}{{ $s.Set "use" "now" }}
-      {{ else if and (ge (int (substr $end 0 4)) (sub now.Year 2)) (ne ($s.Get "use") "now") }}{{ $s.Set "use" "recent" }}{{ end }}
-    {{ end }}
-    {{ $s.Add "skills" (slice (dict "skill" $sk "users" ($s.Get "users") "use" ($s.Get "use"))) }}
+    {{ $s.Add "skills" (slice (dict "skill" $sk "users" ($s.Get "users"))) }}
   {{ end }}
 {{ end }}
 {{ $skills := $s.Get "skills" }}
@@ -50,7 +44,7 @@
 </div>
 <div class="sg-legend2">
   <p><span class="sg-legend-label">Shape</span> {{ range $cats }}<span class="sg-lg">{{ partial "shape-icon.html" . }}{{ title . }}</span>{{ end }}<span class="sg-lg">{{ partial "shape-icon.html" "project" }}Project</span></p>
-  <p><span class="sg-legend-label">Colour · last used</span> <span class="sg-lg use-now"><span class="sg-dot"></span>Ongoing project</span><span class="sg-lg use-recent"><span class="sg-dot"></span>{{ sub now.Year 2 }}–{{ now.Year }}</span><span class="sg-lg use-earlier"><span class="sg-dot"></span>Before {{ sub now.Year 2 }}</span> · size: number of projects</p>
+  <p><span class="sg-legend-label">Colour · theme</span> <span class="sg-lg th-cardio"><span class="sg-dot"></span>Cardiovascular health</span><span class="sg-lg th-climate"><span class="sg-dot"></span>Climate and environment</span><span class="sg-lg th-methods"><span class="sg-dot"></span>Methods</span><span class="sg-lg th-cross"><span class="sg-dot"></span>Across themes</span> · size: number of projects</p>
 </div>
 <p class="sg-stats"><span id="sg-stats" data-base="{{ $ns }} skills · {{ $np }} projects · {{ $ne }} links">{{ $ns }} skills · {{ $np }} projects · {{ $ne }} links</span></p>
 <div class="sg-figure">
@@ -76,7 +70,7 @@
     {{ $anchor := "middle" }}{{ $dy := "0.35em" }}
     {{ if gt $b.cos 0.1 }}{{ $anchor = "start" }}{{ else if lt $b.cos -0.1 }}{{ $anchor = "end" }}{{ end }}
     {{ if gt $b.sin 0.9 }}{{ $dy = "0.9em" }}{{ else if lt $b.sin -0.9 }}{{ $dy = "-0.2em" }}{{ end }}
-    <g class="sg-node sg-skill use-{{ .use }}" data-id="s-{{ $sk.id }}" data-cat="{{ $sk.category }}" data-x="{{ printf "%.1f" $b.x }}" data-y="{{ printf "%.1f" $b.y }}" data-r="{{ printf "%.1f" $r }}" data-name="{{ lower (printf "%s %s" $sk.label $sk.short) }}" data-tip="{{ $sk.label }}: {{ $sk.what }}" tabindex="0" role="button" aria-pressed="false" aria-label="{{ $sk.label }}, {{ $sk.category }}, used in {{ len .users }} project{{ if ne (len .users) 1 }}s{{ end }}">
+    <g class="sg-node sg-skill th-{{ $sk.theme }}" data-id="s-{{ $sk.id }}" data-cat="{{ $sk.category }}" data-x="{{ printf "%.1f" $b.x }}" data-y="{{ printf "%.1f" $b.y }}" data-r="{{ printf "%.1f" $r }}" data-name="{{ lower (printf "%s %s" $sk.label $sk.short) }}" data-tip="{{ $sk.label }}: {{ $sk.what }}" tabindex="0" role="button" aria-pressed="false" aria-label="{{ $sk.label }}, {{ $sk.category }}, used in {{ len .users }} project{{ if ne (len .users) 1 }}s{{ end }}">
       <g class="sg-mark" transform="translate({{ printf "%.1f" $b.x }} {{ printf "%.1f" $b.y }})">{{ partial "shape.html" (dict "cat" $sk.category "r" $r) | safeHTML }}</g>
       <text x="{{ printf "%.1f" $lx }}" y="{{ printf "%.1f" $ly }}" dy="{{ $dy }}" text-anchor="{{ $anchor }}">{{ $sk.short }}</text>
     </g>
@@ -84,7 +78,7 @@
   {{ range $projects }}
     {{ $id := printf "p-%s" .page.File.ContentBaseName }}
     {{ $a := index $pos $id }}
-    <g class="sg-node sg-project" data-id="{{ $id }}" data-x="{{ printf "%.1f" $a.x }}" data-y="{{ printf "%.1f" $a.y }}" data-r="19" data-tip="{{ .n }}. {{ .page.Title }}" tabindex="0" role="button" aria-pressed="false" aria-label="Project {{ .n }}: {{ .page.Title }}">
+    <g class="sg-node sg-project th-{{ .page.Params.theme }}" data-id="{{ $id }}" data-x="{{ printf "%.1f" $a.x }}" data-y="{{ printf "%.1f" $a.y }}" data-r="19" data-tip="{{ .n }}. {{ .page.Title }}" tabindex="0" role="button" aria-pressed="false" aria-label="Project {{ .n }}: {{ .page.Title }}">
       <g class="sg-mark" transform="translate({{ printf "%.1f" $a.x }} {{ printf "%.1f" $a.y }})">{{ partial "shape.html" (dict "cat" "project" "r" 19) | safeHTML }}</g>
       <text class="sg-num" x="{{ printf "%.1f" $a.x }}" y="{{ printf "%.1f" $a.y }}" dy="0.35em" text-anchor="middle">{{ .n }}</text>
       <text class="sg-plabel" x="{{ printf "%.1f" $a.x }}" y="{{ printf "%.1f" (add $a.y 20.0) }}" dy="1.1em" text-anchor="middle" hidden>{{ .page.Params.short }}</text>
@@ -94,14 +88,14 @@
 </div>
 <div class="sg-tip" hidden></div>
 <ol class="sg-key" aria-label="Projects in the graph">
-  {{ range $projects }}<li><a href="{{ .page.RelPermalink }}"><span class="pnum">{{ .n }}</span> {{ .page.Params.short }}</a></li>{{ end }}
+  {{ range $projects }}<li class="th-{{ .page.Params.theme }}"><a href="{{ .page.RelPermalink }}"><span class="pnum">{{ .n }}</span> {{ .page.Params.short }}</a></li>{{ end }}
 </ol>
 <div class="sg-panel" aria-live="polite">
   <p class="sg-hint" data-panel="none">Select a skill or a numbered project in the graph to see how they connect. The tables below hold the same information.</p>
   {{ range $skills }}
   {{ $sk := .skill }}
   <div class="sg-detail" data-panel="s-{{ $sk.id }}" hidden>
-    <h3>{{ partial "shape-icon.html" $sk.category }} {{ $sk.label }}</h3>
+    <h3 class="th-{{ $sk.theme }}">{{ partial "shape-icon.html" $sk.category }} {{ $sk.label }}</h3>
     <p class="meta">{{ title $sk.category }} · {{ $sk.what }}</p>
     <ul>
       {{ range .users }}

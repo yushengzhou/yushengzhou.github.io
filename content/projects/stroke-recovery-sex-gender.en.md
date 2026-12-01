@@ -1,5 +1,6 @@
 ---
 title: "Sex, gender and stroke recovery"
+theme: cardio
 short: "Stroke recovery, by sex"
 description: "Functional limitations and inpatient care needs of stroke survivors in Canada and Europe, compared through sex and gender rather than as a single covariate adjusted away."
 start: "2023"

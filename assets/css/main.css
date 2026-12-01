@@ -783,7 +783,7 @@ h4 {
 }
 
 .sg-skill .mark {
-  fill: var(--use);
+  fill: var(--muted);
   stroke: var(--bg);
   stroke-width: 2;
 }
@@ -1425,22 +1425,48 @@ main h1 {
   opacity: 1;
 }
 
-/* Shapes carry the skill category; colour carries when a skill was last used. */
+/* Shapes carry the skill category; colour carries the research theme
+   (the home-page "What I work on" tabs). */
 :root {
-  --use-now: #2f6f6a;
-  --use-recent: #74aaa4;
-  --use-earlier: #b4b4ae;
+  --th-cardio: #a8465f;
+  --th-climate: #2f6f6a;
+  --th-methods: #6f55a3;
+  --th-cross: #77777c;
 }
 
 [data-theme="dark"] {
-  --use-now: #6cc3b8;
-  --use-recent: #3e7d76;
-  --use-earlier: #5c5f66;
+  --th-cardio: #e891a6;
+  --th-climate: #6cc3b8;
+  --th-methods: #b39ddb;
+  --th-cross: #a6a6aa;
 }
 
-.use-now { --use: var(--use-now); }
-.use-recent { --use: var(--use-recent); }
-.use-earlier { --use: var(--use-earlier); }
+.th-cardio { --th: var(--th-cardio); }
+.th-climate { --th: var(--th-climate); }
+.th-methods { --th: var(--th-methods); }
+.th-cross { --th: var(--th-cross); }
+
+.sg .sg-skill .mark,
+.sg .sg-project .mark {
+  fill: var(--th);
+}
+
+.sg-detail h3 .shape-icon {
+  color: var(--th);
+}
+
+.sg-key .pnum {
+  background: var(--th);
+}
+
+.sg-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  background: var(--th);
+}
 
 .shape-icon {
   flex: none;
@@ -1483,11 +1509,3 @@ main h1 {
   align-items: center;
 }
 
-.sg-dot {
-  display: inline-block;
-  width: 0.8rem;
-  height: 0.8rem;
-  margin-right: 0.35rem;
-  border-radius: 2px;
-  background: var(--use);
-}

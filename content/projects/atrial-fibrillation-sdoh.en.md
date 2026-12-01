@@ -1,6 +1,7 @@
 ---
 title: "Sex and gender differences in social determinants of atrial fibrillation outcomes"
 featured: true
+theme: cardio
 short: "Social determinants in AF"
 description: "Sex-stratified analyses of how social determinants of health cluster and predict adverse cardiovascular outcomes in people with atrial fibrillation, in UK Biobank and in Canadian cohorts."
 start: "2023-01"

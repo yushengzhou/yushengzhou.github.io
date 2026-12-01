@@ -1,5 +1,6 @@
 ---
 title: "Climate hazards and cardiovascular health, co-designed with patients"
+theme: climate
 short: "Climate hazards, Toronto"
 description: "A research programme at KITE (University Health Network) that builds climate-and-heart research together with patients, caregivers and clinicians rather than about them."
 start: "2025-10"
