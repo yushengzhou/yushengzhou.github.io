@@ -9,7 +9,7 @@
 <ul class="card-grid">
   {{ range $projects }}{{ partial "project-card.html" (dict "page" .page "n" .n) }}{{ end }}
 </ul>
-{{ if eq .Lang "en" }}{{ partial "skill-graph.html" . }}{{ end }}
+<p><a class="more" href="{{ "skills/" | relLangURL }}">{{ i18n "see_skills" }}</a></p>
 {{ else }}
 <p class="empty">{{ i18n "projects_empty" }}</p>
 {{ end }}

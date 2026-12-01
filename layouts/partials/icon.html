@@ -1,0 +1,2 @@
+{{/* Inline a Bootstrap Icons SVG (MIT, assets/icons/) as decoration. */}}
+{{ with resources.Get (printf "icons/%s.svg" .) }}{{ replace (replace .Content "<svg " "<svg aria-hidden=\"true\" focusable=\"false\" ") "\n" "" | safeHTML }}{{ end }}

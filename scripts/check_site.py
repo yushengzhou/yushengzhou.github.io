@@ -20,6 +20,8 @@ REQUIRED = [
     "zh/projects/index.html",
     "timeline/index.html",
     "zh/timeline/index.html",
+    "skills/index.html",
+    "zh/skills/index.html",
 ]
 MAIN_PAGES = REQUIRED[:]
 BADGE = {"en": "PLACEHOLDER", "zh": "占位"}
@@ -705,12 +707,12 @@ def projects_and_skills():
     unused = set(skill_ids) - used
     if unused:
         fail(f"skills no project uses: {sorted(unused)}")
-    text, _ = load("projects/index.html")
+    text, _ = load("skills/index.html")
     if len(re.findall(r"<line[^>]*sg-edge", text)) != edges:
         fail("skill graph edge count does not match the project front matter")
     for sid in skill_ids:
         if f"skill-{sid}" not in text:
-            fail(f"projects page has no list entry for skill {sid}")
+            fail(f"skills page has no table row for skill {sid}")
     zh, _ = load("zh/projects/index.html")
     for path in pages:
         slug = path.name[: -len(".en.md")]
@@ -751,8 +753,9 @@ def main():
         fail(f"ZH home toggle points to {pages['zh/index.html'].lang_href}")
     check_order("publications", pub_items(en_pubs), ordered)
     check_order("zh publications", pub_items(zh_pubs), ordered)
-    check_order("selected", pub_items(pages["index.html"]), selected)
-    check_order("zh selected", pub_items(pages["zh/index.html"]), selected)
+    for rel in ("index.html", "zh/index.html"):
+        if pub_items(pages[rel]):
+            fail(f"{rel} lists publications; the home page has none (ADR-0021)")
     for rel in ("publications/index.html", "zh/publications/index.html"):
         for item in pub_items(pages[rel]):
             if item["strong_text"] != "Yusheng Zhou":
