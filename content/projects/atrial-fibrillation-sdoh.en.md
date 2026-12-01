@@ -18,7 +18,7 @@ skills:
 evidence:
   latent-class-analysis: "Derived the clusters of social determinants, then carried them into the sex-stratified models."
   social-determinants: "Income, education and living alone entered as circumstances lived together, not one covariate at a time."
-  intersectional-analysis: "Asked whether the clusters that predict a bad outcome differ between women and men."
+  intersectional-analysis: "Asked whether the clusters that predict a bad outcome differ between females and males."
   large-scale-data-analysis: "UK Biobank and Canadian cohort records, with a European collaboration on the stroke outcomes."
   cardiovascular-health: "The outcomes were atrial fibrillation and the adverse events that follow it."
   epidemiology: "Cohort analysis in UK Biobank and Canadian data."
@@ -38,7 +38,7 @@ papers:
 Social determinants of health are usually entered into a model one at a time: income here,
 education there, living alone somewhere else. This project treats them as they are lived,
 clustered together, and asks whether the clusters that predict a bad outcome in atrial
-fibrillation differ between women and men. It draws on UK Biobank and on Canadian cohort data,
+fibrillation differ between females and males. It draws on UK Biobank and on Canadian cohort data,
 and touches a European collaboration for the stroke-related outcomes.
 
 ## My part

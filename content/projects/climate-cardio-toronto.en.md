@@ -29,8 +29,8 @@ figures:
     caption: "Background: biological sex differences and gender-related factors together shape how vulnerable people with cardiovascular disease are to winter weather."
     credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
   - src: "img/projects/climate-cardio-toronto/winter-psychosocial.png"
-    alt: "Paired bar chart. For each of six winter impacts, more women than men reported an adverse change: reduced recreational walking 58.5% vs 42.3%, decreased social contact 52.9% vs 36.4%, increased low mood 49.3% vs 35.0%, increased stress 45.3% vs 25.2%, increased anxiety 44.3% vs 23.7%, increased feeling of isolation 42.9% vs 24.3%."
-    caption: "Psychosocial and lifestyle impacts of winter weather reported by women and men with or at risk for cardiovascular disease (N = 501)."
+    alt: "Paired bar chart. For each of six winter impacts, more females than males reported an adverse change: reduced recreational walking 58.5% vs 42.3%, decreased social contact 52.9% vs 36.4%, increased low mood 49.3% vs 35.0%, increased stress 45.3% vs 25.2%, increased anxiety 44.3% vs 23.7%, increased feeling of isolation 42.9% vs 24.3%."
+    caption: "Psychosocial and lifestyle impacts of winter weather reported by females and males with or at risk for cardiovascular disease (N = 501)."
     credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
 papers: []
 ---
@@ -57,8 +57,8 @@ author on the poster, with patient partners among the co-authors.
 
 ## Result
 
-The winter wave (N = 501) is on a poster. Women reported more new or worsening cold-weather
-breathlessness than men (33.0% vs 20.8%) and more psychosocial and lifestyle impacts, while men
+The winter wave (N = 501) is on a poster. Females reported more new or worsening cold-weather
+breathlessness than males (33.0% vs 20.8%) and more psychosocial and lifestyle impacts, while males
 more often did the snow shovelling. Only about four in ten in either group had received any
 winter-precaution advice, which points to sex-informed, gender-aware counselling in
 cardiovascular prevention. Papers are in preparation.
