@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed (2026-12-01)
 
+- Chinese project pages and a Chinese skills page: every project has a `.zh.md`, skills have Chinese labels and descriptions, and the graph, legend, tables and cards are translated (ADR-0024).
 - Project pages can show one representative figure with caption and source (ADR-0023). The climate project is renamed to its grant, "Health impacts of hot and cold weather in people with or at risk for cardiovascular disease", and rewritten around the national patient survey, with the poster's winter-impacts chart. New skills: questionnaire survey design, data visualisation, REDCap.
 - Full timeline: the flag strip stands on its own above the filters and stays visible. The filters are single-choice with no "All" chip (Employment, Education, Publication, Milestone) and start on Employment (ADR-0022).
 - Skills have their own page, `/skills/`, with search, a category filter, counts, the graph with tooltips and a detail panel, and "By area" tables (ADR-0021). The home page no longer lists selected publications. The sidebar has icon links (email, ORCID, LinkedIn) and a light/dark toggle.

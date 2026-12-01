@@ -1,8 +1,9 @@
-# Skill vocabulary for the project pages and the skill graph on /projects/.
+# Skill vocabulary for the project pages and the skill graph on /skills/.
 # Closed list: every id in a project's `skills` front matter must appear here.
 # id: lowercase, hyphenated, never renamed once a project uses it.
 # category: language | method | tool | domain | soft (this order is the graph order).
 # short: the label drawn on the graph; label: the full name everywhere else.
+# zh: label, short and what for the Chinese pages (fall back to English when missing).
 # theme: the home-page research theme the skill mainly serves, which colours it on
 # the graph: cardio | climate | methods | cross (spans themes, neutral colour).
 # Adapted from the owner's Quarto CV workshop project (content/skills.yml, 2026-12-01).
@@ -12,99 +13,167 @@
   category: language
   theme: methods
   what: "Open-source language for statistics, modelling and figures."
+  zh:
+    label: "R"
+    short: "R"
+    what: "开源的统计、建模和作图语言。"
 - id: statistics
   label: Statistics
   short: Statistics
   category: method
   theme: methods
   what: "Estimating effects, and how sure we can be of them."
+  zh:
+    label: "统计学"
+    short: "统计学"
+    what: "估计效应大小，以及我们对它有多大把握。"
 - id: large-scale-data-analysis
   label: Large-scale data analysis
   short: Large-scale data
   category: method
   theme: methods
   what: "Working with cohort-sized datasets: millions of records."
+  zh:
+    label: "大规模数据分析"
+    short: "大规模数据"
+    what: "处理队列规模的数据：上百万条记录。"
 - id: intersectional-analysis
   label: Intersectional analysis (sex, gender, SGBA+)
   short: Sex and gender (SGBA+)
   category: method
   theme: methods
   what: "How sex, gender and social position combine, rather than one adjustment."
+  zh:
+    label: "交叉性分析（生理性别、社会性别，SGBA+）"
+    short: "性别与社会性别"
+    what: "生理性别、社会性别和社会地位如何共同作用，而不只是调整一个变量。"
 - id: latent-class-analysis
   label: Latent class analysis
   short: Latent class analysis
   category: method
   theme: methods
   what: "Finds subgroups of people who share a pattern of traits."
+  zh:
+    label: "潜在类别分析"
+    short: "潜在类别分析"
+    what: "找出具有相似特征模式的人群亚组。"
 - id: distributed-lag-models
   label: Distributed lag non-linear models
   short: Distributed lag models
   category: method
   theme: methods
   what: "Models an effect that persists over the days after an exposure."
+  zh:
+    label: "分布滞后非线性模型"
+    short: "分布滞后模型"
+    what: "刻画暴露之后持续数天的效应。"
 - id: meta-analysis
   label: Systematic review and meta-analysis
   short: Meta-analysis
   category: method
   theme: methods
   what: "Pools the published studies on one question into a single estimate."
+  zh:
+    label: "系统综述与 meta 分析"
+    short: "Meta 分析"
+    what: "把同一问题的已发表研究合并成一个总体估计。"
 - id: participatory-research
   label: Participatory and community-engaged research
   short: Participatory research
   category: method
   theme: methods
   what: "The people studied help set the questions and the design."
+  zh:
+    label: "参与式与社区参与研究"
+    short: "参与式研究"
+    what: "被研究的人一起参与提出问题、设计研究。"
 - id: survey-design
   label: Questionnaire survey design
   short: Survey design
   category: method
   theme: methods
   what: "Writing, testing and fielding questionnaires that measure what people experience."
+  zh:
+    label: "问卷调查设计"
+    short: "问卷设计"
+    what: "编写、测试和发放问卷，测量人们的亲身体验。"
 - id: data-visualisation
   label: Data visualisation
   short: Data visualisation
   category: method
   theme: methods
   what: "Charts that make one point each, for papers, posters and the public."
+  zh:
+    label: "数据可视化"
+    short: "数据可视化"
+    what: "一张图只讲一个重点，用于论文、海报和面向公众。"
 - id: gis
   label: GIS
   short: GIS
   category: tool
   theme: methods
   what: "Mapping and measuring places: where people live, what is nearby."
+  zh:
+    label: "GIS 地理信息系统"
+    short: "GIS"
+    what: "绘制和测量地点：人们住在哪里，周围有什么。"
 - id: redcap
   label: REDCap
   short: REDCap
   category: tool
   theme: methods
   what: "Secure web platform for building and running research surveys and databases."
+  zh:
+    label: "REDCap"
+    short: "REDCap"
+    what: "用于搭建和运行研究问卷与数据库的安全网络平台。"
 - id: epidemiology
   label: Epidemiology
   short: Epidemiology
   category: domain
   theme: cross
   what: "How health and disease are distributed across populations, and why."
+  zh:
+    label: "流行病学"
+    short: "流行病学"
+    what: "健康与疾病在人群中如何分布，以及为什么。"
 - id: geospatial-epidemiology
   label: Geospatial epidemiology
   short: Geospatial epidemiology
   category: domain
   theme: climate
   what: "Epidemiology in which place and neighbourhood shape the answer."
+  zh:
+    label: "空间流行病学"
+    short: "空间流行病学"
+    what: "地点和社区环境影响结论的流行病学。"
 - id: social-determinants
   label: Social determinants of health
   short: Social determinants
   category: domain
   theme: cardio
   what: "Income, education, housing, isolation: health shaped by circumstances."
+  zh:
+    label: "健康的社会决定因素"
+    short: "社会决定因素"
+    what: "收入、教育、住房、孤立：被生活境况塑造的健康。"
 - id: cardiovascular-health
   label: Cardiovascular health
   short: Cardiovascular health
   category: domain
   theme: cardio
   what: "The heart and circulation: risks, events and outcomes."
+  zh:
+    label: "心血管健康"
+    short: "心血管健康"
+    what: "心脏与循环系统：风险、事件和结局。"
 - id: climate-health
   label: Climate and health
   short: Climate and health
   category: domain
   theme: climate
   what: "How heat, cold and other climate hazards affect health."
+  zh:
+    label: "气候与健康"
+    short: "气候与健康"
+    what: "高温、寒冷等气候危害如何影响健康。"

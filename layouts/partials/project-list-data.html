@@ -1,14 +1,8 @@
-{{/* Returns the English project pages, newest start first, as a slice of dicts with a 1-based number. */}}
-{{ $s := newScratch }}
-{{ $s.Set "out" slice }}
-{{ range hugo.Sites }}
-  {{ if eq .Language.Lang "en" }}
-    {{ with .GetPage "/projects" }}
-      {{ $pages := sort .RegularPages "Params.start" "desc" }}
-      {{ range $i, $p := $pages }}
-        {{ $s.Add "out" (slice (dict "n" (add $i 1) "page" $p)) }}
-      {{ end }}
-    {{ end }}
+{{/* Returns the project pages in the given page's language, newest start first, as a slice of dicts with a 1-based number. */}}
+{{ $out := slice }}
+{{ with .Site.GetPage "/projects" }}
+  {{ range $i, $p := sort .RegularPages "Params.start" "desc" }}
+    {{ $out = $out | append (dict "n" (add $i 1) "page" $p) }}
   {{ end }}
 {{ end }}
-{{ return $s.Get "out" }}
+{{ return $out }}

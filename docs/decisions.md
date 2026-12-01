@@ -25,3 +25,4 @@ Accepted architecture decision records:
 - [ADR-0021](decisions/ADR-0021-skills-page.md) — Separate Skills page, sidebar icons, no publications on the home page
 - [ADR-0022](decisions/ADR-0022-timeline-single-filter.md) — Standalone flag strip, single-choice timeline filter starting on Employment
 - [ADR-0023](decisions/ADR-0023-project-figures.md) — One representative figure per project page
+- [ADR-0024](decisions/ADR-0024-chinese-projects-skills.md) — Chinese project and skills pages
