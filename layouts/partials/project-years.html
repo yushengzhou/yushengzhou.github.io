@@ -1,0 +1,12 @@
+{{ $start := substr (string .start) 0 4 }}
+{{ $end := "" }}
+{{ with .end }}{{ $end = substr (string .) 0 4 }}{{ end }}
+{{ $text := "" }}
+{{ if not $end }}
+  {{ $text = printf "%s – %s" $start (i18n "stays_present") }}
+{{ else if eq $start $end }}
+  {{ $text = $start }}
+{{ else }}
+  {{ $text = printf "%s – %s" $start $end }}
+{{ end }}
+{{ return $text }}

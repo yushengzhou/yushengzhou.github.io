@@ -1,0 +1,172 @@
+{{/*
+  Skill graph: projects on an inner circle, skills on an outer ellipse grouped by
+  category, one line per project–skill link. The SVG is computed here so it shows
+  without JavaScript; the small script below only adds highlighting and the detail
+  panel. Everything in the graph is repeated in the list that follows it.
+*/}}
+{{ $projects := partial "project-list-data.html" . }}
+{{ $cats := slice "language" "method" "tool" "domain" "soft" }}
+{{ $s := newScratch }}
+{{ $s.Set "skills" slice }}
+{{ range $cats }}
+  {{ $c := . }}
+  {{ range where hugo.Data.skills "category" $c }}
+    {{ $sk := . }}
+    {{ $s.Set "users" slice }}
+    {{ range $projects }}
+      {{ if in .page.Params.skills $sk.id }}{{ $s.Add "users" (slice .) }}{{ end }}
+    {{ end }}
+    {{ $s.Add "skills" (slice (dict "skill" $sk "users" ($s.Get "users"))) }}
+  {{ end }}
+{{ end }}
+{{ $skills := $s.Get "skills" }}
+{{ $w := 1000.0 }}{{ $h := 620.0 }}{{ $cx := 500.0 }}{{ $cy := 310.0 }}
+{{ $rx := 290.0 }}{{ $ry := 230.0 }}{{ $pr := 118.0 }}
+{{ $np := len $projects }}{{ $ns := len $skills }}
+{{/* Node positions */}}
+{{ $s.Set "pos" dict }}
+{{ range $projects }}
+  {{ $a := mul (sub (mul (div 360.0 $np) (sub .n 1)) 90.0) (div math.Pi 180.0) }}
+  {{ $s.SetInMap "pos" (printf "p-%s" .page.File.ContentBaseName) (dict "x" (add $cx (mul $pr (math.Cos $a))) "y" (add $cy (mul $pr (math.Sin $a)))) }}
+{{ end }}
+{{ range $i, $row := $skills }}
+  {{ $a := mul (sub (mul (div 360.0 $ns) (add $i 0.5)) 90.0) (div math.Pi 180.0) }}
+  {{ $s.SetInMap "pos" (printf "s-%s" $row.skill.id) (dict "x" (add $cx (mul $rx (math.Cos $a))) "y" (add $cy (mul $ry (math.Sin $a))) "cos" (math.Cos $a) "sin" (math.Sin $a)) }}
+{{ end }}
+{{ $pos := $s.Get "pos" }}
+<section class="skills" aria-labelledby="skills-heading">
+<h2 id="skills-heading">Skills across projects</h2>
+<p>Each line joins a project (numbered, in the middle) to a skill it used. Larger dots are skills used in more projects. Select a dot to see how a skill was used, or a number to see a project's skills.</p>
+<ul class="sg-legend" aria-label="Skill categories">
+  {{ range $cats }}<li class="cat-{{ . }}"><span class="sg-swatch" aria-hidden="true"></span>{{ title . }}</li>{{ end }}
+</ul>
+<div class="sg-figure">
+<div class="sg-scroll">
+<svg class="sg" viewBox="0 0 {{ $w }} {{ $h }}" role="group" aria-label="Graph of {{ $np }} projects and {{ $ns }} skills">
+  <g class="sg-edges" aria-hidden="true">
+  {{ range $skills }}
+    {{ $sk := .skill }}
+    {{ $b := index $pos (printf "s-%s" $sk.id) }}
+    {{ range .users }}
+      {{ $a := index $pos (printf "p-%s" .page.File.ContentBaseName) }}
+      <line class="sg-edge cat-{{ $sk.category }}" data-p="p-{{ .page.File.ContentBaseName }}" data-s="s-{{ $sk.id }}" x1="{{ printf "%.1f" $a.x }}" y1="{{ printf "%.1f" $a.y }}" x2="{{ printf "%.1f" $b.x }}" y2="{{ printf "%.1f" $b.y }}"/>
+    {{ end }}
+  {{ end }}
+  </g>
+  {{ range $skills }}
+    {{ $sk := .skill }}
+    {{ $b := index $pos (printf "s-%s" $sk.id) }}
+    {{ $r := add 5.0 (mul 2.5 (len .users)) }}
+    {{ $lr := add $r 8.0 }}
+    {{ $lx := add $b.x (mul $lr $b.cos) }}
+    {{ $ly := add $b.y (mul $lr $b.sin) }}
+    {{ $anchor := "middle" }}{{ $dy := "0.35em" }}
+    {{ if gt $b.cos 0.1 }}{{ $anchor = "start" }}{{ else if lt $b.cos -0.1 }}{{ $anchor = "end" }}{{ end }}
+    {{ if gt $b.sin 0.9 }}{{ $dy = "0.9em" }}{{ else if lt $b.sin -0.9 }}{{ $dy = "-0.2em" }}{{ end }}
+    <g class="sg-node sg-skill cat-{{ $sk.category }}" data-id="s-{{ $sk.id }}" tabindex="0" role="button" aria-pressed="false" aria-label="{{ $sk.label }}, {{ $sk.category }}, used in {{ len .users }} project{{ if ne (len .users) 1 }}s{{ end }}">
+      <circle cx="{{ printf "%.1f" $b.x }}" cy="{{ printf "%.1f" $b.y }}" r="{{ printf "%.1f" $r }}"/>
+      <text x="{{ printf "%.1f" $lx }}" y="{{ printf "%.1f" $ly }}" dy="{{ $dy }}" text-anchor="{{ $anchor }}">{{ $sk.short }}</text>
+    </g>
+  {{ end }}
+  {{ range $projects }}
+    {{ $id := printf "p-%s" .page.File.ContentBaseName }}
+    {{ $a := index $pos $id }}
+    <g class="sg-node sg-project" data-id="{{ $id }}" tabindex="0" role="button" aria-pressed="false" aria-label="Project {{ .n }}: {{ .page.Title }}">
+      <circle cx="{{ printf "%.1f" $a.x }}" cy="{{ printf "%.1f" $a.y }}" r="19"/>
+      <text x="{{ printf "%.1f" $a.x }}" y="{{ printf "%.1f" $a.y }}" dy="0.35em" text-anchor="middle">{{ .n }}</text>
+    </g>
+  {{ end }}
+</svg>
+</div>
+<div class="sg-panel" aria-live="polite">
+  <p class="sg-hint" data-panel="none">Select a dot or a number in the graph. Everything it shows is also in the list below.</p>
+  {{ range $skills }}
+  {{ $sk := .skill }}
+  <div class="sg-detail" data-panel="s-{{ $sk.id }}" hidden>
+    <h3><span class="sg-swatch cat-{{ $sk.category }}" aria-hidden="true"></span>{{ $sk.label }}</h3>
+    <p class="meta">{{ title $sk.category }} · {{ $sk.what }}</p>
+    <ul>
+      {{ range .users }}
+      <li><a href="{{ .page.RelPermalink }}"><span class="pnum">{{ .n }}</span> {{ .page.Params.short }}</a>{{ with index .page.Params.evidence $sk.id }}: {{ . }}{{ end }}</li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+  {{ range $projects }}
+  {{ $p := .page }}
+  <div class="sg-detail" data-panel="p-{{ $p.File.ContentBaseName }}" hidden>
+    <h3><span class="pnum">{{ .n }}</span> <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p class="meta">{{ partial "project-years.html" $p.Params }} · {{ len $p.Params.skills }} skills</p>
+    <p>{{ $p.Description }}</p>
+  </div>
+  {{ end }}
+</div>
+</div>
+<h3 class="sg-list-heading">All skills</h3>
+{{ range $cats }}
+  {{ $c := . }}
+  <h4 class="sg-cat cat-{{ $c }}"><span class="sg-swatch" aria-hidden="true"></span>{{ title $c }}</h4>
+  <dl class="sg-list">
+  {{ range $skills }}
+    {{ if eq .skill.category $c }}
+    <div id="skill-{{ .skill.id }}">
+      <dt>{{ .skill.label }}</dt>
+      <dd>{{ .skill.what }}</dd>
+      <dd class="sg-uses">{{ range .users }}<a href="{{ .page.RelPermalink }}"><span class="pnum">{{ .n }}</span> {{ .page.Params.short }}</a>{{ end }}</dd>
+    </div>
+    {{ end }}
+  {{ end }}
+  </dl>
+{{ end }}
+</section>
+<script>
+(function () {
+  var svg = document.querySelector(".sg");
+  if (!svg) { return; }
+  var nodes = svg.querySelectorAll(".sg-node");
+  var edges = svg.querySelectorAll(".sg-edge");
+  var panels = document.querySelectorAll(".sg-panel [data-panel]");
+  var pinned = null;
+
+  function show(id) {
+    var linked = {};
+    if (id) {
+      linked[id] = true;
+      for (var i = 0; i < edges.length; i++) {
+        var e = edges[i], p = e.getAttribute("data-p"), s = e.getAttribute("data-s");
+        var on = p === id || s === id;
+        e.classList.toggle("on", on);
+        if (on) { linked[p] = true; linked[s] = true; }
+      }
+    }
+    svg.classList.toggle("has-focus", !!id);
+    for (var j = 0; j < nodes.length; j++) {
+      var nid = nodes[j].getAttribute("data-id");
+      nodes[j].classList.toggle("on", !!linked[nid]);
+      nodes[j].setAttribute("aria-pressed", nid === pinned ? "true" : "false");
+    }
+    for (var k = 0; k < panels.length; k++) {
+      panels[k].hidden = panels[k].getAttribute("data-panel") !== (id || "none");
+    }
+  }
+
+  function toggle(id) {
+    pinned = pinned === id ? null : id;
+    show(pinned);
+  }
+
+  for (var i = 0; i < nodes.length; i++) {
+    (function (node) {
+      var id = node.getAttribute("data-id");
+      node.addEventListener("mouseenter", function () { if (!pinned) { show(id); } });
+      node.addEventListener("mouseleave", function () { if (!pinned) { show(null); } });
+      node.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(id); });
+      node.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(id); }
+        if (ev.key === "Escape") { pinned = null; show(null); }
+      });
+    })(nodes[i]);
+  }
+  svg.addEventListener("click", function () { pinned = null; show(null); });
+})();
+</script>

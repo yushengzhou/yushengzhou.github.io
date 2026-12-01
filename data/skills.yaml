@@ -1,0 +1,86 @@
+# Skill vocabulary for the project pages and the skill graph on /projects/.
+# Closed list: every id in a project's `skills` front matter must appear here.
+# id: lowercase, hyphenated, never renamed once a project uses it.
+# category: language | method | tool | domain | soft (this order is the graph order).
+# short: the label drawn on the graph; label: the full name everywhere else.
+# Adapted from the owner's Quarto CV workshop project (content/skills.yml, 2026-12-01).
+- id: r
+  label: R
+  short: R
+  category: language
+  what: "Open-source language for statistics, modelling and figures."
+- id: statistics
+  label: Statistics
+  short: Statistics
+  category: method
+  what: "Estimating effects, and how sure we can be of them."
+- id: large-scale-data-analysis
+  label: Large-scale data analysis
+  short: Large-scale data
+  category: method
+  what: "Working with cohort-sized datasets: millions of records."
+- id: intersectional-analysis
+  label: Intersectional analysis (sex, gender, SGBA+)
+  short: Sex and gender (SGBA+)
+  category: method
+  what: "How sex, gender and social position combine, rather than one adjustment."
+- id: latent-class-analysis
+  label: Latent class analysis
+  short: Latent class analysis
+  category: method
+  what: "Finds subgroups of people who share a pattern of traits."
+- id: distributed-lag-models
+  label: Distributed lag non-linear models
+  short: Distributed lag models
+  category: method
+  what: "Models an effect that persists over the days after an exposure."
+- id: meta-analysis
+  label: Systematic review and meta-analysis
+  short: Meta-analysis
+  category: method
+  what: "Pools the published studies on one question into a single estimate."
+- id: mixed-methods
+  label: Mixed-methods study design
+  short: Mixed methods
+  category: method
+  what: "Numbers and interviews in one design, each informing the other."
+- id: participatory-research
+  label: Participatory and community-engaged research
+  short: Participatory research
+  category: method
+  what: "The people studied help set the questions and the design."
+- id: gis
+  label: GIS
+  short: GIS
+  category: tool
+  what: "Mapping and measuring places: where people live, what is nearby."
+- id: epidemiology
+  label: Epidemiology
+  short: Epidemiology
+  category: domain
+  what: "How health and disease are distributed across populations, and why."
+- id: geospatial-epidemiology
+  label: Geospatial epidemiology
+  short: Geospatial epidemiology
+  category: domain
+  what: "Epidemiology in which place and neighbourhood shape the answer."
+- id: social-determinants
+  label: Social determinants of health
+  short: Social determinants
+  category: domain
+  what: "Income, education, housing, isolation: health shaped by circumstances."
+- id: cardiovascular-health
+  label: Cardiovascular health
+  short: Cardiovascular health
+  category: domain
+  what: "The heart and circulation: risks, events and outcomes."
+- id: climate-health
+  label: Climate and health
+  short: Climate and health
+  category: domain
+  what: "How heat, cold and other climate hazards affect health."
+- id: knowledge-translation
+  label: Knowledge translation and communication
+  short: Knowledge translation
+  category: soft
+  what: "Turning findings into something patients, clinicians or policy can act on."

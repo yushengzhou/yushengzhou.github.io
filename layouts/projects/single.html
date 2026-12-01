@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ $page := . }}
+<p class="crumb"><a href="{{ "projects/" | relLangURL }}">{{ i18n "nav_projects" }}</a></p>
+<h1>{{ .Title }}</h1>
+<p class="meta">{{ partial "project-years.html" .Params }}</p>
+<p class="lead">{{ .Description }}</p>
+<div class="prose">
+  {{ .Content }}
+</div>
+{{ with .Params.skills }}
+<section class="block">
+  <h2>{{ i18n "project_skills" }}</h2>
+  <dl class="sg-list">
+  {{ range . }}
+    {{ $id := . }}
+    {{ with index (where hugo.Data.skills "id" $id) 0 }}
+    <div>
+      <dt><span class="sg-swatch cat-{{ .category }}" aria-hidden="true"></span><a href="{{ "projects/" | relLangURL }}#skill-{{ .id }}">{{ .label }}</a></dt>
+      <dd>{{ or (index $page.Params.evidence $id) .what }}</dd>
+    </div>
+    {{ end }}
+  {{ end }}
+  </dl>
+</section>
+{{ end }}
+{{ with .Params.papers }}
+<section class="block">
+  <h2>{{ i18n "project_papers" }}</h2>
+  {{ range . }}
+    {{ $doi := . }}
+    {{ with index (where hugo.Data.publications "doi" $doi) 0 }}
+      {{ partial "publication.html" (dict "page" $page "pub" . "titleTag" "h3") }}
+    {{ end }}
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}

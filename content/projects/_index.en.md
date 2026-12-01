@@ -3,4 +3,4 @@ title: "Projects"
 description: "Projects by Yusheng Zhou."
 ---
 
-Research software and other projects.
+Research projects, newest first, and the skills each one drew on.

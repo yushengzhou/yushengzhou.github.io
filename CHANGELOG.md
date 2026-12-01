@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (2026-12-01)
+
+- Five English project pages under `/projects/`, adapted from the owner's Quarto CV workshop project and updated to current data: each with summary, prose, the skills it used (one sentence each) and its papers from `data/publications.yaml` (ADR-0019).
+- Skill graph on `/projects/`: projects and 16 skills from `data/skills.yaml`, drawn server-side as SVG in site colours with dark mode, with a full text list underneath. Selecting a node highlights its links and shows details.
+- `/zh/projects/` lists the English project pages with a note that they are English only.
+
 ### Added (2026-11-26)
 
 - Typed taglines under the name on the home page, in English and Chinese, matching the GitHub profile intro. Reduced motion and no-JavaScript show the first tagline still (ADR-0018).

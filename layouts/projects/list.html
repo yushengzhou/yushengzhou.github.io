@@ -1,0 +1,23 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<div class="prose">
+  {{ .Content }}
+</div>
+{{ $projects := partial "project-list-data.html" . }}
+{{ if $projects }}
+{{ if ne .Lang "en" }}<p class="meta">{{ i18n "projects_en_only" }}</p>{{ end }}
+<ol class="project-cards">
+  {{ range $projects }}
+  {{ $p := .page }}
+  <li>
+    <h2><span class="pnum" aria-hidden="true">{{ .n }}</span> <a href="{{ $p.RelPermalink }}" lang="en">{{ $p.Title }}</a></h2>
+    <p class="meta">{{ partial "project-years.html" $p.Params }}</p>
+    <p lang="en">{{ $p.Description }}</p>
+  </li>
+  {{ end }}
+</ol>
+{{ if eq .Lang "en" }}{{ partial "skill-graph.html" . }}{{ end }}
+{{ else }}
+<p class="empty">{{ i18n "projects_empty" }}</p>
+{{ end }}
+{{ end }}

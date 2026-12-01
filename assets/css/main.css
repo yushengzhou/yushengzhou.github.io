@@ -521,3 +521,231 @@ h4 {
     min-height: 3.2em;
   }
 }
+
+/* Projects and the skill graph (layouts/projects/, partials/skill-graph.html). */
+:root {
+  --cat-language: #1d4ed8;
+  --cat-method: #b45309;
+  --cat-tool: #0f766e;
+  --cat-domain: #7c3aed;
+  --cat-soft: #be123c;
+}
+
+[data-theme="dark"] {
+  --cat-language: #93c5fd;
+  --cat-method: #fbbf24;
+  --cat-tool: #5eead4;
+  --cat-domain: #c4b5fd;
+  --cat-soft: #fda4af;
+}
+
+.cat-language { --cat: var(--cat-language); }
+.cat-method { --cat: var(--cat-method); }
+.cat-tool { --cat: var(--cat-tool); }
+.cat-domain { --cat: var(--cat-domain); }
+.cat-soft { --cat: var(--cat-soft); }
+
+.pnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8em;
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
+
+.project-cards {
+  list-style: none;
+  margin: 1rem 0 2rem;
+  padding: 0;
+}
+
+.project-cards li {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-cards h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.15rem;
+}
+
+.project-cards p {
+  margin: 0.2rem 0 0;
+}
+
+.crumb {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
+.skills {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.sg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.sg-swatch {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--cat);
+}
+
+/* The graph is wider than the text column on large screens. */
+.sg-figure {
+  position: relative;
+  left: 50%;
+  width: min(100vw - 2rem, 62rem);
+  transform: translateX(-50%);
+}
+
+.sg-scroll {
+  overflow-x: auto;
+}
+
+.sg {
+  display: block;
+  width: 100%;
+  min-width: 38rem;
+  height: auto;
+  font-family: inherit;
+}
+
+.sg-edge {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  transition: opacity 0.15s, stroke 0.15s;
+}
+
+.sg-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s;
+}
+
+.sg-skill circle {
+  fill: var(--cat);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.sg-skill text {
+  fill: var(--text);
+  font-size: 15px;
+}
+
+.sg-project circle {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.sg-project text {
+  fill: var(--bg);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sg-node:focus-visible circle {
+  stroke: var(--focus);
+  stroke-width: 4;
+}
+
+.sg.has-focus .sg-node:not(.on) {
+  opacity: 0.25;
+}
+
+.sg.has-focus .sg-edge {
+  opacity: 0.12;
+}
+
+.sg.has-focus .sg-edge.on {
+  opacity: 1;
+  stroke: var(--cat);
+  stroke-width: 2.5;
+}
+
+.sg-node[aria-pressed="true"] circle {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.sg-panel {
+  width: min(100%, 42rem);
+  margin: 0.5rem auto 0;
+  min-height: 6rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--surface);
+}
+
+.sg-panel h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.sg-panel p,
+.sg-panel ul {
+  margin: 0.3rem 0 0;
+}
+
+.sg-hint {
+  color: var(--muted);
+}
+
+.sg-list {
+  margin: 0.3rem 0 1rem;
+}
+
+.sg-list > div {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.sg-list dt {
+  font-weight: 600;
+}
+
+.sg-list dd {
+  margin: 0.1rem 0 0;
+}
+
+.sg-uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.sg-cat {
+  margin: 1.2rem 0 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-edge,
+  .sg-node {
+    transition: none;
+  }
+}
