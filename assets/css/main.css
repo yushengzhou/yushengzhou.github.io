@@ -1513,3 +1513,32 @@ main h1 {
   align-items: center;
 }
 
+
+/* Representative figure on a project page (ADR-0023). */
+.proj-figure {
+  margin: 1.5rem 0 2rem;
+}
+
+.proj-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.proj-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.proj-credit {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}

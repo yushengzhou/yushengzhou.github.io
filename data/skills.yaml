@@ -48,24 +48,36 @@
   category: method
   theme: methods
   what: "Pools the published studies on one question into a single estimate."
-- id: mixed-methods
-  label: Mixed-methods study design
-  short: Mixed methods
-  category: method
-  theme: methods
-  what: "Numbers and interviews in one design, each informing the other."
 - id: participatory-research
   label: Participatory and community-engaged research
   short: Participatory research
   category: method
   theme: methods
   what: "The people studied help set the questions and the design."
+- id: survey-design
+  label: Questionnaire survey design
+  short: Survey design
+  category: method
+  theme: methods
+  what: "Writing, testing and fielding questionnaires that measure what people experience."
+- id: data-visualisation
+  label: Data visualisation
+  short: Data visualisation
+  category: method
+  theme: methods
+  what: "Charts that make one point each, for papers, posters and the public."
 - id: gis
   label: GIS
   short: GIS
   category: tool
   theme: methods
   what: "Mapping and measuring places: where people live, what is nearby."
+- id: redcap
+  label: REDCap
+  short: REDCap
+  category: tool
+  theme: methods
+  what: "Secure web platform for building and running research surveys and databases."
 - id: epidemiology
   label: Epidemiology
   short: Epidemiology
@@ -96,9 +108,3 @@
   category: domain
   theme: climate
   what: "How heat, cold and other climate hazards affect health."
-- id: knowledge-translation
-  label: Knowledge translation and communication
-  short: Knowledge translation
-  category: soft
-  theme: cross
-  what: "Turning findings into something patients, clinicians or policy can act on."

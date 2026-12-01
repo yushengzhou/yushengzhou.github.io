@@ -4,6 +4,12 @@
 <h1>{{ .Title }}</h1>
 <p class="meta">{{ partial "project-years.html" .Params }}</p>
 <p class="lead">{{ .Description }}</p>
+{{ with .Params.figure }}
+<figure class="proj-figure">
+  <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+  <figcaption>{{ .caption }}{{ with .credit }} <span class="proj-credit">{{ i18n "figure_source" }}: {{ . }}{{ with $.Params.figure.license }} ({{ . }}){{ end }}</span>{{ end }}</figcaption>
+</figure>
+{{ end }}
 <div class="prose">
   {{ .Content }}
 </div>
@@ -15,7 +21,7 @@
     {{ $id := . }}
     {{ with index (where hugo.Data.skills "id" $id) 0 }}
     <div>
-      <dt>{{ partial "shape-icon.html" .category }} <a href="{{ "projects/" | relLangURL }}#skill-{{ .id }}">{{ .label }}</a></dt>
+      <dt>{{ partial "shape-icon.html" .category }} <a href="{{ "skills/" | relLangURL }}#skill-{{ .id }}">{{ .label }}</a></dt>
       <dd>{{ or (index $page.Params.evidence $id) .what }}</dd>
     </div>
     {{ end }}
