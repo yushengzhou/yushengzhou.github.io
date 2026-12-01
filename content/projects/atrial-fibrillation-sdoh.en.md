@@ -23,6 +23,12 @@ evidence:
   cardiovascular-health: "The outcomes were atrial fibrillation and the adverse events that follow it."
   epidemiology: "Cohort analysis in UK Biobank and Canadian data."
   statistics: "Clusters modelled against adverse outcomes, fitted separately by sex."
+figures:
+  - src: "img/projects/atrial-fibrillation-sdoh/sdoh-clusters.png"
+    alt: "Heatmap of the prevalence of 15 social determinants (economic, psychological and neighbourhood) across five latent clusters of 3842 people with atrial fibrillation. Cluster 1 has no low income; clusters 4 and 5 combine low income, low education, unemployment and neighbourhood deprivation; cluster 5 also has high rates of living alone and renting."
+    caption: "Five clusters of social determinants of health among 3842 people with atrial fibrillation in UK Biobank (prevalence, %)."
+    credit: "Zhou Y, et al. Clustering of social determinants of health and their association with adverse cardiovascular outcomes in atrial fibrillation. J Am Heart Assoc. 2026. doi:10.1161/JAHA.126.049128"
+    license: "CC BY-NC 4.0"
 papers:
   - "10.1161/JAHA.126.049128"
   - "10.1136/openhrt-2025-003732"

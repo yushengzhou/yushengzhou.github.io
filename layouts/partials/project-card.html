@@ -3,6 +3,7 @@
 {{ $n := .n }}
 <li>
   <a class="card" href="{{ $p.RelPermalink }}">
+    {{ with index (default slice $p.Params.figures) 0 }}<span class="card-img"><img src="{{ .src | relURL }}" alt="" loading="lazy" decoding="async"></span>{{ end }}
     <span class="card-when">{{ with $n }}<span class="pnum" aria-hidden="true">{{ . }}</span> {{ end }}{{ partial "project-years.html" $p }}</span>
     <span class="card-title">{{ $p.Title }}</span>
     <span class="card-summary">{{ $p.Description }}</span>

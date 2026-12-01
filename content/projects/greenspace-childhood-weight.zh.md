@@ -17,6 +17,12 @@ evidence:
   geospatial-epidemiology: "把每个儿童的住址与周边的绿地和建成环境关联起来。"
   epidemiology: "人群基础为汉诺威地区 2010–2014 年的入学体检。"
   statistics: "多水平模型：儿童嵌套在社区中，而不是被当作相互独立的个体。"
+figures:
+  - src: "img/projects/greenspace-childhood-weight/hannover-maps.png"
+    alt: "汉诺威各城区的四幅灰度地图：（A）儿童超重率，3% 到 25%；（B）步行友好指数；（C）每平方公里绿地；（D）每平方公里游乐场。"
+    caption: "汉诺威各城区的儿童超重与建成环境：超重率、步行友好度、绿地和游乐场。"
+    credit: "Zhou Y, et al. Built environment and childhood weight status: a multi-level study using population-based data in the city of Hannover, Germany. Int J Environ Res Public Health. 2020;17(8):2694. doi:10.3390/ijerph17082694"
+    license: "CC BY 4.0"
 papers:
   - "10.1186/s12942-021-00278-w"
   - "10.3390/ijerph17082694"

@@ -17,6 +17,12 @@ evidence:
   geospatial-epidemiology: "Linked each child's address to the green space and built environment around it."
   epidemiology: "The population base was the school entry examinations of the Hannover Region, 2010–2014."
   statistics: "Multi-level models, with children nested in neighbourhoods rather than treated as independent."
+figures:
+  - src: "img/projects/greenspace-childhood-weight/hannover-maps.png"
+    alt: "Four grey-scale maps of Hannover city districts: (A) overweight prevalence among children, 3 to 25%; (B) walkability index; (C) greenspace availability per km²; (D) playground availability per km²."
+    caption: "Childhood overweight and the built environment across Hannover's districts: overweight, walkability, greenspace and playgrounds."
+    credit: "Zhou Y, et al. Built environment and childhood weight status: a multi-level study using population-based data in the city of Hannover, Germany. Int J Environ Res Public Health. 2020;17(8):2694. doi:10.3390/ijerph17082694"
+    license: "CC BY 4.0"
 papers:
   - "10.1186/s12942-021-00278-w"
   - "10.3390/ijerph17082694"

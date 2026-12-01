@@ -23,11 +23,15 @@ evidence:
   climate-health: "Heat and cold as people with heart disease feel them, not only as hospital counts."
   cardiovascular-health: "Adults with coronary artery disease, stroke, hypertension or diabetes."
   statistics: "Chi-square and Fisher's exact tests on 501 respondents, by sex."
-figure:
-  src: "img/projects/climate-cardio-toronto/winter-psychosocial.png"
-  alt: "Paired bar chart. For each of six winter impacts, more women than men reported an adverse change: reduced recreational walking 58.5% vs 42.3%, decreased social contact 52.9% vs 36.4%, increased low mood 49.3% vs 35.0%, increased stress 45.3% vs 25.2%, increased anxiety 44.3% vs 23.7%, increased feeling of isolation 42.9% vs 24.3%."
-  caption: "Psychosocial and lifestyle impacts of winter weather reported by women and men with or at risk for cardiovascular disease (N = 501)."
-  credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
+figures:
+  - src: "img/projects/climate-cardio-toronto/winter-background.jpg"
+    alt: "Diagram. Biological sex differences (respiratory reactivity, vascular response to cold, thermoregulation) and gender-related influences (household role division, help-seeking behaviour, daily activity patterns) both act on adults with or at risk for cardiovascular disease during winter weather exposure: cold temperatures, snow and winter storms."
+    caption: "Background: biological sex differences and gender-related factors together shape how vulnerable people with cardiovascular disease are to winter weather."
+    credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
+  - src: "img/projects/climate-cardio-toronto/winter-psychosocial.png"
+    alt: "Paired bar chart. For each of six winter impacts, more women than men reported an adverse change: reduced recreational walking 58.5% vs 42.3%, decreased social contact 52.9% vs 36.4%, increased low mood 49.3% vs 35.0%, increased stress 45.3% vs 25.2%, increased anxiety 44.3% vs 23.7%, increased feeling of isolation 42.9% vs 24.3%."
+    caption: "Psychosocial and lifestyle impacts of winter weather reported by women and men with or at risk for cardiovascular disease (N = 501)."
+    credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
 papers: []
 ---
 

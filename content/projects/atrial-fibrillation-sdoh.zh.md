@@ -23,6 +23,12 @@ evidence:
   cardiovascular-health: "结局为房颤及其后的不良事件。"
   epidemiology: "基于英国生物银行和加拿大数据的队列分析。"
   statistics: "按性别分别拟合聚类与不良结局的模型。"
+figures:
+  - src: "img/projects/atrial-fibrillation-sdoh/sdoh-clusters.png"
+    alt: "热图：3842 名房颤患者在五个潜在类别中 15 项社会决定因素（经济、心理和社区）的流行率。第 1 类没有低收入者；第 4、5 类同时有低收入、低教育、失业和社区剥夺；第 5 类独居和租房的比例也很高。"
+    caption: "英国生物银行 3842 名房颤患者中健康社会决定因素的五个聚类（流行率，%）。"
+    credit: "Zhou Y, et al. Clustering of social determinants of health and their association with adverse cardiovascular outcomes in atrial fibrillation. J Am Heart Assoc. 2026. doi:10.1161/JAHA.126.049128"
+    license: "CC BY-NC 4.0"
 papers:
   - "10.1161/JAHA.126.049128"
   - "10.1136/openhrt-2025-003732"

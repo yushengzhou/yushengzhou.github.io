@@ -4,15 +4,21 @@
 <h1>{{ .Title }}</h1>
 <p class="meta">{{ partial "project-years.html" . }}</p>
 <p class="lead">{{ .Description }}</p>
-{{ with .Params.figure }}
+{{ range first 1 (default slice .Params.figures) }}
 <figure class="proj-figure">
   <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
-  <figcaption>{{ .caption }}{{ with .credit }} <span class="proj-credit">{{ i18n "figure_source" }}: {{ . }}{{ with $.Params.figure.license }} ({{ . }}){{ end }}</span>{{ end }}</figcaption>
+  <figcaption>{{ .caption }}{{ with .credit }} <span class="proj-credit">{{ i18n "figure_source" }}: {{ . }}{{ end }}{{ with .license }} ({{ . }}){{ end }}{{ if .credit }}</span>{{ end }}</figcaption>
 </figure>
 {{ end }}
 <div class="prose">
   {{ .Content }}
 </div>
+{{ range after 1 (default slice .Params.figures) }}
+<figure class="proj-figure">
+  <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+  <figcaption>{{ .caption }}{{ with .credit }} <span class="proj-credit">{{ i18n "figure_source" }}: {{ . }}{{ end }}{{ with .license }} ({{ . }}){{ end }}{{ if .credit }}</span>{{ end }}</figcaption>
+</figure>
+{{ end }}
 {{ with .Params.skills }}
 <section class="block">
   <h2>{{ i18n "project_skills" }}</h2>

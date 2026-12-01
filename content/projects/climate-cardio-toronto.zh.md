@@ -23,11 +23,15 @@ evidence:
   climate-health: "从心脏病患者的亲身感受来看高温和寒冷，而不只是住院人数。"
   cardiovascular-health: "研究对象为患有冠心病、卒中、高血压或糖尿病的成年人。"
   statistics: "对 501 名受访者按性别做卡方检验和 Fisher 精确检验。"
-figure:
-  src: "img/projects/climate-cardio-toronto/winter-psychosocial.png"
-  alt: "成对条形图。六项冬季影响中，报告出现不良变化的女性比例都高于男性：休闲步行减少 58.5% 对 42.3%，社交接触减少 52.9% 对 36.4%，情绪低落增加 49.3% 对 35.0%，压力增加 45.3% 对 25.2%，焦虑增加 44.3% 对 23.7%，孤独感增加 42.9% 对 24.3%。"
-  caption: "心血管疾病患者及高危人群中，女性和男性报告的冬季天气对心理社会和生活方式的影响（N = 501）。"
-  credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
+figures:
+  - src: "img/projects/climate-cardio-toronto/winter-background.jpg"
+    alt: "示意图。生理性别差异（呼吸道反应、血管对寒冷的反应、体温调节）和社会性别相关因素（家务分工、求助行为、日常活动模式）共同作用于冬季天气暴露（低温、降雪和冬季风暴）下的心血管疾病患者及高危人群。"
+    caption: "研究背景：生理性别差异和社会性别相关因素共同决定心血管疾病患者在冬季天气中的脆弱性。"
+    credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
+  - src: "img/projects/climate-cardio-toronto/winter-psychosocial.png"
+    alt: "成对条形图。六项冬季影响中，报告出现不良变化的女性比例都高于男性：休闲步行减少 58.5% 对 42.3%，社交接触减少 52.9% 对 36.4%，情绪低落增加 49.3% 对 35.0%，压力增加 45.3% 对 25.2%，焦虑增加 44.3% 对 23.7%，孤独感增加 42.9% 对 24.3%。"
+    caption: "心血管疾病患者及高危人群中，女性和男性报告的冬季天气对心理社会和生活方式的影响（N = 501）。"
+    credit: "Zhou Y, et al. Sex differences in winter weather health impacts among people with or at risk for cardiovascular diseases: a national survey. Poster, 2026."
 papers: []
 ---
 

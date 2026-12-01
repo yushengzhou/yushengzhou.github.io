@@ -1542,3 +1542,23 @@ main h1 {
   margin-top: 0.25rem;
   font-size: 0.85rem;
 }
+
+/* First project figure as a card thumbnail (ADR-0023 addendum). */
+.card-img {
+  display: block;
+  margin: -1rem -1rem 0.5rem;
+  aspect-ratio: 16 / 10;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+
+.card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.4rem;
+  box-sizing: border-box;
+}
