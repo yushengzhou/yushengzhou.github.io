@@ -1,5 +1,6 @@
 ---
 title: "Extreme heat and cardiovascular outcomes: sex differences"
+featured: true
 short: "Heat and the heart"
 description: "Whether extreme heat hits the heart differently in women and men, asked twice: once as a systematic review and meta-analysis, once as a spatial and temporal analysis of hospital admissions in Montreal."
 start: "2023-01"

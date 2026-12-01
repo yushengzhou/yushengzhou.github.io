@@ -484,6 +484,7 @@ def home_taglines():
     """Taglines: every line is in the page for screen readers; the first shows without JS."""
     src = (ROOT / "data/profile.yaml").read_text(encoding="utf-8")
     block = src.split("taglines:", 1)[1] if "taglines:" in src else ""
+    block = re.split(r"^\S", block, maxsplit=1, flags=re.M)[0]
     for rel, lang in (("index.html", "en"), ("zh/index.html", "zh")):
         want = re.findall(rf'^\s+-?\s*{lang}:\s*"([^"]*)"', block, re.M)
         if not want:
@@ -515,6 +516,7 @@ def ac2_timeline_mobile():
             if not found or int(found.group(1)) < 44:
                 fail(f"{selector} needs {prop} of at least 44px")
     home, _ = load("index.html")
+    home = home[home.find("<main"):]  # the sidebar links to the email too
     if home.find("<h1") == -1 or home.find("mailto:") == -1:
         fail("homepage is missing the name or email")
     if home.find("<h1") > home.find("mailto:"):

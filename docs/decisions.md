@@ -21,3 +21,4 @@ Accepted architecture decision records:
 - [ADR-0017](decisions/ADR-0017-flag-strip.md) — Flag strip on the full timeline
 - [ADR-0018](decisions/ADR-0018-home-taglines.md) — Typed taglines on the home page
 - [ADR-0019](decisions/ADR-0019-projects-skill-graph.md) — Project pages and a server-drawn skill graph
+- [ADR-0020](decisions/ADR-0020-quarto-look.md) — Docked profile card and the Quarto workshop look

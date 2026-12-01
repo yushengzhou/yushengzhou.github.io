@@ -1,0 +1,59 @@
+{{ $page := . }}
+{{ with hugo.Data.profile.focus }}
+<section class="block focus" aria-labelledby="focus-heading">
+  <h2 id="focus-heading">{{ i18n "focus_heading" }}</h2>
+  <div class="tabs" data-tabs>
+    {{ range $i, $f := . }}
+    <section class="tab-panel" id="focus-{{ $i }}">
+      <h3 class="tab-title">{{ partial "loc.html" (dict "page" $page "value" $f.title) }}</h3>
+      <p>{{ partial "loc.html" (dict "page" $page "value" $f.text) }}</p>
+    </section>
+    {{ end }}
+  </div>
+</section>
+<script>
+(function () {
+  var box = document.querySelector("[data-tabs]");
+  if (!box) return;
+  var panels = box.querySelectorAll(".tab-panel");
+  var list = document.createElement("div");
+  list.className = "tab-list";
+  list.setAttribute("role", "tablist");
+  var tabs = [];
+  function select(i, focus) {
+    for (var j = 0; j < tabs.length; j++) {
+      var on = j === i;
+      tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[j].tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    }
+    if (focus) tabs[i].focus();
+  }
+  for (var i = 0; i < panels.length; i++) {
+    var title = panels[i].querySelector(".tab-title");
+    var tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "tab";
+    tab.id = "focus-tab-" + i;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panels[i].id);
+    tab.textContent = title.textContent;
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", tab.id);
+    title.hidden = true;
+    (function (n) {
+      tab.addEventListener("click", function () { select(n, false); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); select((n + 1) % tabs.length, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); select((n - 1 + tabs.length) % tabs.length, true); }
+      });
+    })(i);
+    tabs.push(tab);
+    list.appendChild(tab);
+  }
+  box.insertBefore(list, box.firstChild);
+  box.classList.add("is-tabs");
+  select(0, false);
+})();
+</script>
+{{ end }}

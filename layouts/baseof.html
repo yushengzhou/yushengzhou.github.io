@@ -5,13 +5,17 @@
 </head>
 <body>
   <a class="skip" href="#content">{{ i18n "skip" }}</a>
+  <div class="shell">
   {{ partial "header.html" . }}
+  <div class="page">
   <main id="content" tabindex="-1">
     <div class="wrap">
       {{ block "main" . }}{{ end }}
     </div>
   </main>
   {{ partial "footer.html" . }}
+  </div>
+  </div>
   {{ partial "theme-ui.html" . }}
 </body>
 </html>

@@ -1,5 +1,6 @@
 ---
 title: "Green space, the built environment and childhood weight status"
+featured: true
 short: "Green space and child weight"
 description: "How the surroundings a child grows up in (green space, the built environment, migration background) relate to weight status, in population-based school entry examinations from the Hannover Region, Germany."
 start: "2016-12"

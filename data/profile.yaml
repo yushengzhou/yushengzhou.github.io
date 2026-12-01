@@ -11,6 +11,7 @@ website_name:
 role:
   en: "Postdoctoral Researcher"
   zh: "博士后研究员"
+institution: "Aarhus University"
 affiliation:
   en: "Department of Public Health, Aarhus University, Aarhus, Denmark"
   zh: "Department of Public Health, Aarhus University, 奥胡斯, 丹麦"
@@ -24,3 +25,24 @@ taglines:
     zh: "气候、环境与心血管健康"
   - en: "R · Python · Data Science"
     zh: "R · Python · 数据科学"
+# "What I work on" tabs on the home page. Without JavaScript all three show as
+# short sections. Adapted from the Quarto workshop site (2026-12-01).
+focus:
+  - title:
+      en: "Cardiovascular health"
+      zh: "心血管健康"
+    text:
+      en: "How social disadvantage, medical progress and environmental exposures jointly shape cardiovascular morbidity and mortality across the life course, and why the same risk factor does not act the same way in women and men."
+      zh: "社会劣势、医疗进步和环境暴露如何在整个生命历程中共同影响心血管发病与死亡，以及为什么同一个风险因素在女性和男性身上的作用并不相同。"
+  - title:
+      en: "Climate and environment"
+      zh: "气候与环境"
+    text:
+      en: "Extreme heat as a cardiovascular event: who is hospitalised, when, and in which neighbourhoods. Green space and the built environment around children, and how they relate to weight, now with Danish nationwide registers."
+      zh: "把极端高温当作心血管事件来研究：谁会住院、何时住院、住在哪些社区。还有儿童周边的绿地和建成环境与体重的关系，目前使用丹麦全国登记数据。"
+  - title:
+      en: "Methods"
+      zh: "方法"
+    text:
+      en: "Large cohort, administrative and register data; distributed lag non-linear models (DLNM); multilevel and geospatial modelling; machine-learning pipelines; mixed-methods and participatory design. R and Python."
+      zh: "大型队列、行政和登记数据；分布滞后非线性模型（DLNM）；多层与地理空间建模；机器学习流程；混合方法与参与式研究设计。R 和 Python。"

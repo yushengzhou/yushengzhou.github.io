@@ -1,9 +1,19 @@
-{{ $start := substr (string .start) 0 4 }}
-{{ $end := "" }}
-{{ with .end }}{{ $end = substr (string .) 0 4 }}{{ end }}
+{{/* "Dec 2016 – Oct 2021", "Jan 2023 – present", or years when no month is given. Project pages are English. */}}
+{{ $fmt := dict "start" "" "end" "" }}
+{{ $s := newScratch }}
+{{ range slice "start" "end" }}
+  {{ $v := string (index $ .) }}
+  {{ if eq (len $v) 7 }}
+    {{ $s.Set . ((time.AsTime (printf "%s-01" $v)).Format "Jan 2006") }}
+  {{ else }}
+    {{ $s.Set . $v }}
+  {{ end }}
+{{ end }}
+{{ $start := $s.Get "start" }}
+{{ $end := $s.Get "end" }}
 {{ $text := "" }}
 {{ if not $end }}
-  {{ $text = printf "%s – %s" $start (i18n "stays_present") }}
+  {{ $text = printf "%s – present" $start }}
 {{ else if eq $start $end }}
   {{ $text = $start }}
 {{ else }}

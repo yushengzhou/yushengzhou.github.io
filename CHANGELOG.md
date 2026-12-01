@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (2026-12-01)
+
+- New look after the owner's Quarto workshop site: profile card docked on the left (a header bar on phones), white paper with a teal accent, Source Sans 3 (self-hosted) with serif names and titles (ADR-0020).
+- Home: a "What I work on" tab set replaces the Research interests list, and three selected project cards sit above the selected publications. No positions block (ADR-0014 still holds).
+- Projects are shown as cards with skill chips. The timeline keeps its flag strip and list; only its styling changes.
+
 ### Added (2026-12-01)
 
 - Five English project pages under `/projects/`, adapted from the owner's Quarto CV workshop project and updated to current data: each with summary, prose, the skills it used (one sentence each) and its papers from `data/publications.yaml` (ADR-0019).
