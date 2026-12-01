@@ -1,19 +1,21 @@
-{{/* "Dec 2016 – Oct 2021", "Jan 2023 – present", or years when no month is given. Project pages are English. */}}
-{{ $fmt := dict "start" "" "end" "" }}
+{{/* "Dec 2016 – Oct 2021" / "2016年12月 – 2021年10月", "… – present/至今", or years when no month is given. Takes the project page. */}}
+{{ $params := .Params }}
+{{ $zh := eq .Lang "zh" }}
 {{ $s := newScratch }}
 {{ range slice "start" "end" }}
-  {{ $v := string (index $ .) }}
+  {{ $v := string (index $params .) }}
   {{ if eq (len $v) 7 }}
-    {{ $s.Set . ((time.AsTime (printf "%s-01" $v)).Format "Jan 2006") }}
+    {{ $t := time.AsTime (printf "%s-01" $v) }}
+    {{ $s.Set . (cond $zh (printf "%d年%d月" $t.Year (int $t.Month)) ($t.Format "Jan 2006")) }}
   {{ else }}
-    {{ $s.Set . $v }}
+    {{ $s.Set . (cond (and $zh (ne $v "")) (printf "%s年" $v) $v) }}
   {{ end }}
 {{ end }}
 {{ $start := $s.Get "start" }}
 {{ $end := $s.Get "end" }}
 {{ $text := "" }}
 {{ if not $end }}
-  {{ $text = printf "%s – present" $start }}
+  {{ $text = printf "%s – %s" $start (i18n "project_present") }}
 {{ else if eq $start $end }}
   {{ $text = $start }}
 {{ else }}

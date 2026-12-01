@@ -1,0 +1,9 @@
+{{/* The skill list from data/skills.yaml with label, short and what in the given language (falls back to English). */}}
+{{ $lang := . }}
+{{ $out := slice }}
+{{ range hugo.Data.skills }}
+  {{ $t := dict }}
+  {{ if ne $lang "en" }}{{ $t = index . $lang | default dict }}{{ end }}
+  {{ $out = $out | append (merge . (dict "label" ($t.label | default .label) "short" ($t.short | default .short) "what" ($t.what | default .what))) }}
+{{ end }}
+{{ return $out }}

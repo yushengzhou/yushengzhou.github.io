@@ -2,24 +2,30 @@
 {{ $page := . }}
 <p class="crumb"><a href="{{ "projects/" | relLangURL }}">{{ i18n "nav_projects" }}</a></p>
 <h1>{{ .Title }}</h1>
-<p class="meta">{{ partial "project-years.html" .Params }}</p>
+<p class="meta">{{ partial "project-years.html" . }}</p>
 <p class="lead">{{ .Description }}</p>
-{{ with .Params.figure }}
+{{ range first 1 (default slice .Params.figures) }}
 <figure class="proj-figure">
   <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
-  <figcaption>{{ .caption }}{{ with .credit }} <span class="proj-credit">{{ i18n "figure_source" }}: {{ . }}{{ with $.Params.figure.license }} ({{ . }}){{ end }}</span>{{ end }}</figcaption>
+  <figcaption>{{ .caption }}{{ with .credit }} <span class="proj-credit">{{ i18n "figure_source" }}: {{ . }}{{ end }}{{ with .license }} ({{ . }}){{ end }}{{ if .credit }}</span>{{ end }}</figcaption>
 </figure>
 {{ end }}
 <div class="prose">
   {{ .Content }}
 </div>
+{{ range after 1 (default slice .Params.figures) }}
+<figure class="proj-figure">
+  <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+  <figcaption>{{ .caption }}{{ with .credit }} <span class="proj-credit">{{ i18n "figure_source" }}: {{ . }}{{ end }}{{ with .license }} ({{ . }}){{ end }}{{ if .credit }}</span>{{ end }}</figcaption>
+</figure>
+{{ end }}
 {{ with .Params.skills }}
 <section class="block">
   <h2>{{ i18n "project_skills" }}</h2>
   <dl class="sg-list">
   {{ range . }}
     {{ $id := . }}
-    {{ with index (where hugo.Data.skills "id" $id) 0 }}
+    {{ with index (where (partial "skills-data.html" $page.Lang) "id" $id) 0 }}
     <div>
       <dt>{{ partial "shape-icon.html" .category }} <a href="{{ "skills/" | relLangURL }}#skill-{{ .id }}">{{ .label }}</a></dt>
       <dd>{{ or (index $page.Params.evidence $id) .what }}</dd>

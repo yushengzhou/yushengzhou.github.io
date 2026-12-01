@@ -2,17 +2,18 @@
 {{ $p := .page }}
 {{ $n := .n }}
 <li>
-  <a class="card" href="{{ $p.RelPermalink }}" lang="en">
-    <span class="card-when">{{ with $n }}<span class="pnum" aria-hidden="true">{{ . }}</span> {{ end }}{{ partial "project-years.html" $p.Params }}</span>
+  <a class="card" href="{{ $p.RelPermalink }}">
+    {{ with index (default slice $p.Params.figures) 0 }}<span class="card-img"><img src="{{ .src | relURL }}" alt="" loading="lazy" decoding="async"></span>{{ end }}
+    <span class="card-when">{{ with $n }}<span class="pnum" aria-hidden="true">{{ . }}</span> {{ end }}{{ partial "project-years.html" $p }}</span>
     <span class="card-title">{{ $p.Title }}</span>
     <span class="card-summary">{{ $p.Description }}</span>
     <span class="chips">
       {{ range $p.Params.skills }}
         {{ $id := . }}
-        {{ with index (where hugo.Data.skills "id" $id) 0 }}<span class="chip">{{ partial "shape-icon.html" .category }}{{ .short }}</span>{{ end }}
+        {{ with index (where (partial "skills-data.html" $p.Lang) "id" $id) 0 }}<span class="chip">{{ partial "shape-icon.html" .category }}{{ .short }}</span>{{ end }}
       {{ end }}
     </span>
     {{ $np := len (default slice $p.Params.papers) }}
-    <span class="card-meta">{{ if $np }}{{ $np }} paper{{ if ne $np 1 }}s{{ end }}{{ else }}Work in progress{{ end }}</span>
+    <span class="card-meta">{{ if $np }}{{ i18n "n_papers" $np }}{{ else }}{{ i18n "work_in_progress" }}{{ end }}</span>
   </a>
 </li>

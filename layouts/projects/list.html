@@ -5,7 +5,6 @@
 </div>
 {{ $projects := partial "project-list-data.html" . }}
 {{ if $projects }}
-{{ if ne .Lang "en" }}<p class="meta">{{ i18n "projects_en_only" }}</p>{{ end }}
 <ul class="card-grid">
   {{ range $projects }}{{ partial "project-card.html" (dict "page" .page "n" .n) }}{{ end }}
 </ul>
