@@ -1,0 +1,12 @@
+{{ $projects := partial "project-list-data.html" . }}
+{{ $s := newScratch }}
+{{ range $projects }}{{ if .page.Params.featured }}{{ $s.Add "f" (slice .) }}{{ end }}{{ end }}
+{{ with $s.Get "f" }}
+<section class="block" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">{{ i18n "featured_projects" }}</h2>
+  <ul class="card-grid">
+    {{ range . }}{{ partial "project-card.html" (dict "page" .page) }}{{ end }}
+  </ul>
+  <p><a class="more" href="{{ "projects/" | relLangURL }}">{{ i18n "all_projects" }}</a></p>
+</section>
+{{ end }}

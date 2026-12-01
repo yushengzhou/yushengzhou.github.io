@@ -1,29 +1,66 @@
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin-700-normal.woff2") format("woff2");
+}
+
+/* Palette after the owner's Quarto workshop site: white paper, one teal accent. */
 :root {
   color-scheme: light;
-  --bg: #f6f5f2;
-  --surface: #fffcf7;
-  --text: #1c1917;
-  --muted: #44403c;
-  --link: #1e3a8a;
-  --line: #d6d3d1;
+  --bg: #ffffff;
+  --surface: #f6f6f4;
+  --text: #1c1c1e;
+  --muted: #55555a;
+  --link: #2f6f6a;
+  --accent: #2f6f6a;
+  --line: #e2e2de;
   --badge-bg: #ffedd5;
   --badge-text: #7c2d12;
   --focus: #1d4ed8;
-  --header: #fffcf7;
+  --header: #ffffff;
+  --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --radius: 6px;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #141210;
-  --surface: #1c1917;
-  --text: #fafaf9;
-  --muted: #e7e5e4;
-  --link: #bfdbfe;
-  --line: #44403c;
+  --bg: #16171a;
+  --surface: #1e2024;
+  --text: #e8e8ea;
+  --muted: #b4b6bb;
+  --link: #6cc3b8;
+  --accent: #6cc3b8;
+  --line: #2e3136;
   --badge-bg: #431407;
   --badge-text: #ffedd5;
   --focus: #93c5fd;
-  --header: #1c1917;
+  --header: #16171a;
 }
 
 *,
@@ -34,7 +71,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
   background: var(--bg);
@@ -66,34 +103,53 @@ body {
 }
 
 .wrap {
-  width: min(100% - 2rem, 42rem);
+  width: min(100% - 2rem, 46rem);
   margin-inline: auto;
 }
 
-.site-header,
-.site-footer {
-  background: var(--header);
+/* Layout: a profile card docked on the left (wide screens) and the page beside
+   it; on narrow screens the card becomes a header bar. */
+.shell {
+  min-height: 100vh;
 }
 
-.site-header {
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner {
+.sidebar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0.75rem;
-  padding-block: 0.25rem;
+  padding: 0.5rem 1rem;
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
-  font-weight: 700;
-  color: var(--text);
-  min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
   margin-right: auto;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.side-portrait {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  image-rendering: pixelated;
+}
+
+.side-name {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.side-sub,
+.side-links {
+  display: none;
 }
 
 .nav {
@@ -101,6 +157,111 @@ body {
   flex-wrap: wrap;
   flex-basis: 100%;
   gap: 0.25rem;
+  order: 3;
+}
+
+.site-footer {
+  background: var(--bg);
+}
+
+@media (min-width: 60rem) {
+  .shell {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 2rem 1.25rem 1.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .side-portrait {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .side-name {
+    font-size: 1.6rem;
+  }
+
+  .side-sub {
+    display: block;
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .nav {
+    flex-direction: column;
+    flex-basis: auto;
+    gap: 0.1rem;
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    order: 0;
+  }
+
+  .nav a {
+    padding: 0 0.75rem;
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .nav a[aria-current] {
+    border-left-color: var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .side-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0.5rem 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+
+  .side-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+  }
+
+  .sidebar .tools {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.9rem;
+  }
+
 }
 
 .nav a,
@@ -124,7 +285,7 @@ body {
   padding-inline: 0.15rem;
 }
 
-.nav a[aria-current="page"] {
+.nav a[aria-current] {
   font-weight: 700;
   text-decoration-thickness: 2px;
 }
@@ -155,9 +316,9 @@ body {
 }
 
 .theme-switch button[aria-pressed="true"] {
-  background: var(--text);
+  background: var(--accent);
   color: var(--bg);
-  border-color: var(--text);
+  border-color: var(--accent);
 }
 
 a {
@@ -521,3 +682,830 @@ h4 {
     min-height: 3.2em;
   }
 }
+
+/* Projects and the skill graph (layouts/projects/, partials/skill-graph.html). */
+:root {
+  --cat-language: #2f6f6a;
+  --cat-method: #7a5ea8;
+  --cat-tool: #b06a2c;
+  --cat-domain: #3a6ea5;
+  --cat-soft: #77777c;
+}
+
+[data-theme="dark"] {
+  --cat-language: #6cc3b8;
+  --cat-method: #b39ddb;
+  --cat-tool: #e0a464;
+  --cat-domain: #7aa7d9;
+  --cat-soft: #a6a6aa;
+}
+
+.cat-language { --cat: var(--cat-language); }
+.cat-method { --cat: var(--cat-method); }
+.cat-tool { --cat: var(--cat-tool); }
+.cat-domain { --cat: var(--cat-domain); }
+.cat-soft { --cat: var(--cat-soft); }
+
+.pnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8em;
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
+
+.crumb {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
+.skills {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.sg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.sg-swatch {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--cat);
+}
+
+/* Beside the sidebar the graph may run past the text column to the right. */
+.sg-figure {
+  width: 100%;
+}
+
+.sg-scroll {
+  overflow-x: auto;
+}
+
+.sg {
+  display: block;
+  width: 100%;
+  min-width: 38rem;
+  height: auto;
+  font-family: inherit;
+}
+
+.sg-edge {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  transition: opacity 0.15s, stroke 0.15s;
+}
+
+.sg-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s;
+}
+
+.sg-skill .mark {
+  fill: var(--muted);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.sg-skill text {
+  fill: var(--text);
+  font-size: 15px;
+}
+
+.sg-project .mark {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.sg-project text {
+  fill: var(--bg);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sg-node:focus-visible .mark {
+  stroke: var(--focus);
+  stroke-width: 4;
+}
+
+.sg.has-focus .sg-node:not(.on) {
+  opacity: 0.25;
+}
+
+.sg.has-focus .sg-edge {
+  opacity: 0.12;
+}
+
+.sg.has-focus .sg-edge.on {
+  opacity: 1;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.sg-node[aria-pressed="true"] .mark {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.sg-panel {
+  width: min(100%, 42rem);
+  margin: 0.5rem auto 0;
+  min-height: 6rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--surface);
+}
+
+.sg-panel h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.sg-panel p,
+.sg-panel ul {
+  margin: 0.3rem 0 0;
+}
+
+.sg-hint {
+  color: var(--muted);
+}
+
+.sg-list {
+  margin: 0.3rem 0 1rem;
+}
+
+.sg-list > div {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.sg-list dt {
+  font-weight: 600;
+}
+
+.sg-list dd {
+  margin: 0.1rem 0 0;
+}
+
+.sg-uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.sg-cat {
+  margin: 1.2rem 0 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-edge,
+  .sg-node {
+    transition: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .sg-figure {
+    /* from the column's left edge to 1.5rem short of the window's right edge */
+    width: min((100vw - 17rem + 46rem) / 2 - 1.5rem, 62rem);
+  }
+
+  .sidebar .nav a {
+    justify-content: flex-start;
+  }
+}
+
+/* Headings, cards, chips and tabs after the Quarto workshop site. */
+h1,
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+main h1 {
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero h1 {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hero {
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--text);
+}
+
+.prose h2,
+.block h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.card-grid > li {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card-when,
+.card-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.card:hover .card-title {
+  color: var(--accent);
+}
+
+.card-summary {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card-meta {
+  margin-top: auto;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.25rem 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  margin: 0.75rem 0 1rem;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.tabs.is-tabs .tab-panel {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tab-panel p {
+  margin: 0;
+}
+
+.tab-title {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.timeline .tl-type {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tl-filters button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.site-footer .foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* Sidebar icons (Bootstrap Icons, MIT) and the light/dark toggle. */
+.side-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.side-icons a,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.side-icons a:hover,
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+.side-icons svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.theme-toggle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.theme-toggle .on,
+.theme-toggle[aria-pressed="true"] .off {
+  display: none;
+}
+
+.theme-toggle[aria-pressed="true"] .on {
+  display: inline-flex;
+}
+
+.theme-toggle span {
+  display: inline-flex;
+}
+
+.nav-sub {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .side-icons {
+    margin-top: 0.35rem;
+    margin-left: -0.75rem;
+  }
+
+  .nav-sub {
+    display: block;
+    list-style: none;
+    margin: 0 0 0.25rem;
+    padding: 0 0 0 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .nav-sub a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 0.75rem;
+    border-left: 1px solid var(--line);
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav-sub a[aria-current] {
+    border-left: 2px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .sidebar .tools {
+    margin-top: 1rem;
+  }
+}
+
+/* Skills page: toolbar, graph extras, tables. */
+.sg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0.25rem;
+}
+
+.sg-toolbar[hidden] {
+  display: none;
+}
+
+#sg-search {
+  flex: 1 1 14rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.sg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sg-filters button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sg-filters button[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.sg-stats {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+.sg-figure {
+  position: relative;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.sg-project .mark {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.sg-node.sg-project[aria-pressed="true"] .mark {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.sg-node.sg-project:focus-visible .mark {
+  stroke: var(--focus);
+  stroke-width: 4;
+}
+
+.sg .out {
+  opacity: 0.12;
+}
+
+.sg-tip {
+  position: absolute;
+  z-index: 2;
+  max-width: 250px;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.sg-tip[hidden] {
+  display: none;
+}
+
+.sg-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.sg-key a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+}
+
+.sg-project text {
+  font-size: 18px;
+}
+
+.sg-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sg-table thead th {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.sg-table tbody th,
+.sg-table td {
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sg-table tbody th {
+  font-weight: 600;
+}
+
+.sg-what {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.sg-table .num {
+  width: 5.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-fill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.15rem 0.75rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.chip-fill:hover {
+  text-decoration: underline;
+}
+
+.note {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .sg-table thead {
+    display: none;
+  }
+
+  .sg-table tr {
+    display: block;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sg-table tbody th,
+  .sg-table td {
+    display: block;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .sg-table .num {
+    display: none;
+  }
+}
+
+/* Network view of the skill graph (script on /skills/). */
+.sg.is-live .sg-edge {
+  fill: none;
+}
+
+.sg-edge {
+  fill: none;
+}
+
+.sg-project .sg-plabel {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sg-project .sg-num {
+  fill: var(--bg);
+}
+
+.sg-project .mark {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.sg.is-focused .sg-node.far {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sg.is-focused .sg-edge.ring {
+  opacity: 0.45;
+}
+
+.sg.is-focused .sg-edge:not(.ring) {
+  opacity: 0;
+}
+
+.sg.is-focused .sg-node.ring2 {
+  opacity: 0.55;
+}
+
+.sg.is-focused .sg-node.on {
+  opacity: 1;
+}
+
+/* Shapes carry the skill category; colour carries the research theme
+   (the home-page "What I work on" tabs). */
+:root {
+  --th-cardio: #a8465f;
+  --th-climate: #2f6f6a;
+  --th-methods: #6f55a3;
+  --th-cross: #77777c;
+}
+
+[data-theme="dark"] {
+  --th-cardio: #e891a6;
+  --th-climate: #6cc3b8;
+  --th-methods: #b39ddb;
+  --th-cross: #a6a6aa;
+}
+
+.th-cardio { --th: var(--th-cardio); }
+.th-climate { --th: var(--th-climate); }
+.th-methods { --th: var(--th-methods); }
+.th-cross { --th: var(--th-cross); }
+
+.sg .sg-skill .mark,
+.sg .sg-project .mark {
+  fill: var(--th);
+}
+
+.sg-detail h3 .shape-icon {
+  color: var(--th);
+}
+
+.sg-key .pnum {
+  background: var(--th);
+}
+
+.sg-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  background: var(--th);
+}
+
+.shape-icon {
+  flex: none;
+  margin-right: 0.35rem;
+  vertical-align: -0.15em;
+  fill: currentColor;
+}
+
+.shape-icon .mark {
+  fill: currentColor;
+}
+
+.chip .shape-icon {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0;
+}
+
+.sg-legend2 {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sg-legend2 p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  margin: 0.2rem 0;
+}
+
+.sg-legend-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sg-lg {
+  display: inline-flex;
+  align-items: center;
+}
+

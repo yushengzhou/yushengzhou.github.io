@@ -1,30 +1,45 @@
 {{ $page := . }}
+{{ $p := hugo.Data.profile }}
 {{ $about := "/" | relLangURL }}
 {{ $time := "timeline/" | relLangURL }}
 {{ $pubs := "publications/" | relLangURL }}
 {{ $proj := "projects/" | relLangURL }}
+{{ $skills := "skills/" | relLangURL }}
 {{ $here := $page.RelPermalink }}
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="{{ $about }}">{{ site.Title }}</a>
-    <div class="tools">
-      {{ range hugo.Sites }}
-        {{ if ne .Language.Lang $page.Lang }}
-          {{ $href := partial "href.html" (dict "page" $page "lang" .Language.Lang "abs" false) }}
-          <a class="lang-switch" href="{{ $href }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Locale }}" aria-label="{{ i18n "lang_switch" }}: {{ .Language.Label }}">{{ .Language.Label }}</a>
-        {{ end }}
+{{/* Profile card docked on the left on wide screens, a header bar on narrow ones. */}}
+<header class="sidebar">
+  <a class="brand" href="{{ $about }}">
+    <img class="side-portrait" src="{{ $p.portrait | relURL }}" width="88" height="88" alt="">
+    <span class="side-name">{{ site.Title }}</span>
+  </a>
+  <ul class="side-icons">
+    <li><a href="mailto:{{ $p.email }}" aria-label="{{ i18n "email" }}" title="{{ i18n "email" }}">{{ partial "icon.html" "envelope" }}</a></li>
+    <li><a href="https://orcid.org/{{ $p.orcid }}" aria-label="ORCID" title="ORCID">{{ partial "icon.html" "person-badge" }}</a></li>
+    {{ with $p.linkedin }}<li><a href="{{ . }}" aria-label="LinkedIn" title="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>{{ end }}
+    <li><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="{{ i18n "theme_dark" }}" title="{{ i18n "theme_group" }}"><span class="off">{{ partial "icon.html" "toggle-off" }}</span><span class="on">{{ partial "icon.html" "toggle-on" }}</span></button></li>
+  </ul>
+  <p class="side-sub">{{ with $p.credentials }}{{ . }} · {{ end }}{{ partial "loc.html" (dict "page" $page "value" $p.role) }}{{ with $p.institution }}, {{ . }}{{ end }}</p>
+  <nav class="nav" aria-label="{{ i18n "nav_primary" }}">
+    <a href="{{ $about }}"{{ if eq $here $about }} aria-current="page"{{ end }}>{{ i18n "nav_about" }}</a>
+    <a href="{{ $time }}"{{ if eq $here $time }} aria-current="page"{{ end }}>{{ i18n "nav_timeline" }}</a>
+    {{ $inProj := eq $page.Section "projects" }}
+    <a href="{{ $proj }}"{{ if eq $here $proj }} aria-current="page"{{ else if $inProj }} aria-current="true"{{ end }}>{{ i18n "nav_projects" }}</a>
+    {{ if $inProj }}
+    <ul class="nav-sub" lang="en">
+      {{ range partial "project-list-data.html" $page }}
+      <li><a href="{{ .page.RelPermalink }}"{{ if eq $here .page.RelPermalink }} aria-current="page"{{ end }}>{{ .page.Params.short }}</a></li>
       {{ end }}
-      <div class="theme-switch" role="group" aria-label="{{ i18n "theme_group" }}">
-        <button type="button" data-theme-set="light" aria-pressed="false">{{ i18n "theme_light" }}</button>
-        <button type="button" data-theme-set="dark" aria-pressed="false">{{ i18n "theme_dark" }}</button>
-        <button type="button" data-theme-set="system" aria-pressed="false">{{ i18n "theme_system" }}</button>
-      </div>
-    </div>
-    <nav class="nav" aria-label="{{ i18n "nav_primary" }}">
-      <a href="{{ $about }}"{{ if eq $here $about }} aria-current="page"{{ end }}>{{ i18n "nav_about" }}</a>
-      <a href="{{ $time }}"{{ if eq $here $time }} aria-current="page"{{ end }}>{{ i18n "nav_timeline" }}</a>
-      <a href="{{ $pubs }}"{{ if eq $here $pubs }} aria-current="page"{{ end }}>{{ i18n "nav_publications" }}</a>
-      <a href="{{ $proj }}"{{ if eq $here $proj }} aria-current="page"{{ end }}>{{ i18n "nav_projects" }}</a>
-    </nav>
+    </ul>
+    {{ end }}
+    <a href="{{ $skills }}"{{ if eq $here $skills }} aria-current="page"{{ end }}>{{ i18n "nav_skills" }}</a>
+    <a href="{{ $pubs }}"{{ if eq $here $pubs }} aria-current="page"{{ end }}>{{ i18n "nav_publications" }}</a>
+  </nav>
+  <div class="tools">
+    {{ range hugo.Sites }}
+      {{ if ne .Language.Lang $page.Lang }}
+        {{ $href := partial "href.html" (dict "page" $page "lang" .Language.Lang "abs" false) }}
+        <a class="lang-switch" href="{{ $href }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Locale }}" aria-label="{{ i18n "lang_switch" }}: {{ .Language.Label }}">{{ .Language.Label }}</a>
+      {{ end }}
+    {{ end }}
   </div>
 </header>

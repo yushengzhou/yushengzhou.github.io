@@ -1,0 +1,391 @@
+{{/*
+  Skills page body: toolbar, project–skill graph, detail panel, then the same
+  data as tables by area. The SVG is computed here so it shows without
+  JavaScript; the script adds search, category filter, tooltip and selection.
+*/}}
+{{ $projects := partial "project-list-data.html" . }}
+{{ $cats := slice "language" "method" "tool" "domain" "soft" }}
+{{ $areas := slice (dict "cat" "method" "en" "Methods" "zh" "方法") (dict "cat" "domain" "en" "Fields" "zh" "领域") (dict "cat" "language" "en" "Languages" "zh" "编程语言") (dict "cat" "tool" "en" "Tools" "zh" "工具") (dict "cat" "soft" "en" "Working with people" "zh" "与人合作") }}
+{{ $s := newScratch }}
+{{ $s.Set "skills" slice }}
+{{ $s.Set "edges" 0 }}
+{{ range $cats }}
+  {{ $c := . }}
+  {{ range where hugo.Data.skills "category" $c }}
+    {{ $sk := . }}
+    {{ $s.Set "users" slice }}
+    {{ range $projects }}
+      {{ if in .page.Params.skills $sk.id }}{{ $s.Add "users" (slice .) }}{{ $s.Add "edges" 1 }}{{ end }}
+    {{ end }}
+    {{ $s.Add "skills" (slice (dict "skill" $sk "users" ($s.Get "users"))) }}
+  {{ end }}
+{{ end }}
+{{ $skills := $s.Get "skills" }}
+{{ $w := 1000.0 }}{{ $h := 620.0 }}{{ $cx := 500.0 }}{{ $cy := 310.0 }}
+{{ $rx := 290.0 }}{{ $ry := 230.0 }}{{ $pr := 118.0 }}
+{{ $np := len $projects }}{{ $ns := len $skills }}{{ $ne := $s.Get "edges" }}
+{{ $s.Set "pos" dict }}
+{{ range $projects }}
+  {{ $a := mul (sub (mul (div 360.0 $np) (sub .n 1)) 90.0) (div math.Pi 180.0) }}
+  {{ $s.SetInMap "pos" (printf "p-%s" .page.File.ContentBaseName) (dict "x" (add $cx (mul $pr (math.Cos $a))) "y" (add $cy (mul $pr (math.Sin $a)))) }}
+{{ end }}
+{{ range $i, $row := $skills }}
+  {{ $a := mul (sub (mul (div 360.0 $ns) (add $i 0.5)) 90.0) (div math.Pi 180.0) }}
+  {{ $s.SetInMap "pos" (printf "s-%s" $row.skill.id) (dict "x" (add $cx (mul $rx (math.Cos $a))) "y" (add $cy (mul $ry (math.Sin $a))) "cos" (math.Cos $a) "sin" (math.Sin $a)) }}
+{{ end }}
+{{ $pos := $s.Get "pos" }}
+<div class="skills" lang="en">
+<div class="sg-toolbar" hidden>
+  <input id="sg-search" type="search" placeholder="Find a skill…" aria-label="Find a skill" autocomplete="off">
+  <div class="sg-filters" role="group" aria-label="Show one category">
+    <button type="button" data-cat="all" aria-pressed="true">All</button>
+    {{ range $cats }}<button type="button" data-cat="{{ . }}" aria-pressed="false">{{ partial "shape-icon.html" . }}{{ title . }}</button>{{ end }}
+  </div>
+</div>
+<div class="sg-legend2">
+  <p><span class="sg-legend-label">Shape</span> {{ range $cats }}<span class="sg-lg">{{ partial "shape-icon.html" . }}{{ title . }}</span>{{ end }}<span class="sg-lg">{{ partial "shape-icon.html" "project" }}Project</span></p>
+  <p><span class="sg-legend-label">Colour · theme</span> <span class="sg-lg th-cardio"><span class="sg-dot"></span>Cardiovascular health</span><span class="sg-lg th-climate"><span class="sg-dot"></span>Climate and environment</span><span class="sg-lg th-methods"><span class="sg-dot"></span>Methods</span><span class="sg-lg th-cross"><span class="sg-dot"></span>Across themes</span> · size: number of projects</p>
+</div>
+<p class="sg-stats"><span id="sg-stats" data-base="{{ $ns }} skills · {{ $np }} projects · {{ $ne }} links">{{ $ns }} skills · {{ $np }} projects · {{ $ne }} links</span></p>
+<div class="sg-figure">
+<div class="sg-scroll">
+<svg class="sg" viewBox="0 0 {{ $w }} {{ $h }}" role="group" aria-label="Graph of {{ $np }} projects and {{ $ns }} skills">
+  <g class="sg-edges" aria-hidden="true">
+  {{ range $skills }}
+    {{ $sk := .skill }}
+    {{ $b := index $pos (printf "s-%s" $sk.id) }}
+    {{ range .users }}
+      {{ $a := index $pos (printf "p-%s" .page.File.ContentBaseName) }}
+      <path class="sg-edge" data-p="p-{{ .page.File.ContentBaseName }}" data-s="s-{{ $sk.id }}" d="M{{ printf "%.1f" $a.x }} {{ printf "%.1f" $a.y }}L{{ printf "%.1f" $b.x }} {{ printf "%.1f" $b.y }}"/>
+    {{ end }}
+  {{ end }}
+  </g>
+  {{ range $skills }}
+    {{ $sk := .skill }}
+    {{ $b := index $pos (printf "s-%s" $sk.id) }}
+    {{ $r := add 7.0 (mul 2.5 (len .users)) }}
+    {{ $lr := add $r 8.0 }}
+    {{ $lx := add $b.x (mul $lr $b.cos) }}
+    {{ $ly := add $b.y (mul $lr $b.sin) }}
+    {{ $anchor := "middle" }}{{ $dy := "0.35em" }}
+    {{ if gt $b.cos 0.1 }}{{ $anchor = "start" }}{{ else if lt $b.cos -0.1 }}{{ $anchor = "end" }}{{ end }}
+    {{ if gt $b.sin 0.9 }}{{ $dy = "0.9em" }}{{ else if lt $b.sin -0.9 }}{{ $dy = "-0.2em" }}{{ end }}
+    <g class="sg-node sg-skill th-{{ $sk.theme }}" data-id="s-{{ $sk.id }}" data-cat="{{ $sk.category }}" data-x="{{ printf "%.1f" $b.x }}" data-y="{{ printf "%.1f" $b.y }}" data-r="{{ printf "%.1f" $r }}" data-name="{{ lower (printf "%s %s" $sk.label $sk.short) }}" data-tip="{{ $sk.label }}: {{ $sk.what }}" tabindex="0" role="button" aria-pressed="false" aria-label="{{ $sk.label }}, {{ $sk.category }}, used in {{ len .users }} project{{ if ne (len .users) 1 }}s{{ end }}">
+      <g class="sg-mark" transform="translate({{ printf "%.1f" $b.x }} {{ printf "%.1f" $b.y }})">{{ partial "shape.html" (dict "cat" $sk.category "r" $r) | safeHTML }}</g>
+      <text x="{{ printf "%.1f" $lx }}" y="{{ printf "%.1f" $ly }}" dy="{{ $dy }}" text-anchor="{{ $anchor }}">{{ $sk.short }}</text>
+    </g>
+  {{ end }}
+  {{ range $projects }}
+    {{ $id := printf "p-%s" .page.File.ContentBaseName }}
+    {{ $a := index $pos $id }}
+    <g class="sg-node sg-project th-{{ .page.Params.theme }}" data-id="{{ $id }}" data-x="{{ printf "%.1f" $a.x }}" data-y="{{ printf "%.1f" $a.y }}" data-r="19" data-tip="{{ .n }}. {{ .page.Title }}" tabindex="0" role="button" aria-pressed="false" aria-label="Project {{ .n }}: {{ .page.Title }}">
+      <g class="sg-mark" transform="translate({{ printf "%.1f" $a.x }} {{ printf "%.1f" $a.y }})">{{ partial "shape.html" (dict "cat" "project" "r" 19) | safeHTML }}</g>
+      <text class="sg-num" x="{{ printf "%.1f" $a.x }}" y="{{ printf "%.1f" $a.y }}" dy="0.35em" text-anchor="middle">{{ .n }}</text>
+      <text class="sg-plabel" x="{{ printf "%.1f" $a.x }}" y="{{ printf "%.1f" (add $a.y 20.0) }}" dy="1.1em" text-anchor="middle" hidden>{{ .page.Params.short }}</text>
+    </g>
+  {{ end }}
+</svg>
+</div>
+<div class="sg-tip" hidden></div>
+<ol class="sg-key" aria-label="Projects in the graph">
+  {{ range $projects }}<li class="th-{{ .page.Params.theme }}"><a href="{{ .page.RelPermalink }}"><span class="pnum">{{ .n }}</span> {{ .page.Params.short }}</a></li>{{ end }}
+</ol>
+<div class="sg-panel" aria-live="polite">
+  <p class="sg-hint" data-panel="none">Select a skill or a numbered project in the graph to see how they connect. The tables below hold the same information.</p>
+  {{ range $skills }}
+  {{ $sk := .skill }}
+  <div class="sg-detail" data-panel="s-{{ $sk.id }}" hidden>
+    <h3 class="th-{{ $sk.theme }}">{{ partial "shape-icon.html" $sk.category }} {{ $sk.label }}</h3>
+    <p class="meta">{{ title $sk.category }} · {{ $sk.what }}</p>
+    <ul>
+      {{ range .users }}
+      <li><a href="{{ .page.RelPermalink }}"><span class="pnum">{{ .n }}</span> {{ .page.Params.short }}</a>{{ with index .page.Params.evidence $sk.id }}: {{ . }}{{ end }}</li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+  {{ range $projects }}
+  {{ $p := .page }}
+  <div class="sg-detail" data-panel="p-{{ $p.File.ContentBaseName }}" hidden>
+    <h3><span class="pnum">{{ .n }}</span> <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p class="meta">{{ partial "project-years.html" $p.Params }} · {{ len $p.Params.skills }} skills</p>
+    <p>{{ $p.Description }}</p>
+  </div>
+  {{ end }}
+</div>
+</div>
+</div>
+<section class="block" aria-labelledby="by-area">
+<h2 id="by-area">{{ i18n "skills_by_area" }}</h2>
+<div class="tabs" data-tabs>
+{{ range $areas }}
+  {{ $c := .cat }}
+  <section class="tab-panel" id="area-{{ $c }}">
+    <h3 class="tab-title">{{ index . $.Lang | default .en }}</h3>
+    <table class="sg-table" lang="en">
+      <thead><tr><th scope="col">Skill</th><th scope="col" class="num">Projects</th><th scope="col">Used in</th></tr></thead>
+      <tbody>
+      {{ range $skills }}
+        {{ if eq .skill.category $c }}
+        <tr id="skill-{{ .skill.id }}">
+          <th scope="row">{{ .skill.label }}<span class="sg-what">{{ .skill.what }}</span></th>
+          <td class="num">{{ len .users }}</td>
+          <td><span class="chips">{{ range .users }}<a class="chip chip-fill" href="{{ .page.RelPermalink }}">{{ .page.Params.short }}</a>{{ end }}</span></td>
+        </tr>
+        {{ end }}
+      {{ end }}
+      </tbody>
+    </table>
+  </section>
+{{ end }}
+</div>
+<p class="note">{{ i18n "skills_note" }}</p>
+</section>
+<script>
+(function () {
+  var svg = document.querySelector(".sg");
+  if (!svg) { return; }
+  var nodes = svg.querySelectorAll(".sg-node");
+  var edges = svg.querySelectorAll(".sg-edge");
+  var panels = document.querySelectorAll(".sg-panel [data-panel]");
+  var tip = document.querySelector(".sg-tip");
+  var fig = document.querySelector(".sg-figure");
+  var stats = document.getElementById("sg-stats");
+  var search = document.getElementById("sg-search");
+  var filters = document.querySelectorAll(".sg-filters button");
+  var pinned = null, cat = "all", query = "";
+
+  /* ---- Layout: a force-directed network that opens out from a selected node ----
+     The server draws a static ring. Here the nodes settle into a network where
+     linked nodes pull together; selecting a node puts it in the middle with its
+     direct links around it and their links on an outer ring. */
+  var W = 1000, H = 620, CX = 500, CY = 310;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var G = [], byId = {}, L = [];
+  for (var a = 0; a < nodes.length; a++) {
+    var el = nodes[a];
+    var g = { id: el.getAttribute("data-id"), el: el, mark: el.querySelector(".sg-mark"), texts: el.querySelectorAll("text"),
+      project: el.classList.contains("sg-project"), r: parseFloat(el.getAttribute("data-r")),
+      x: parseFloat(el.getAttribute("data-x")), y: parseFloat(el.getAttribute("data-y")), vx: 0, vy: 0, nb: [] };
+    G.push(g); byId[g.id] = g;
+  }
+  for (var b2 = 0; b2 < edges.length; b2++) {
+    var lk = { el: edges[b2], s: byId[edges[b2].getAttribute("data-p")], t: byId[edges[b2].getAttribute("data-s")] };
+    L.push(lk); lk.s.nb.push(lk.t); lk.t.nb.push(lk.s);
+  }
+
+  function simulate() {
+    for (var tick = 0; tick < 400; tick++) {
+      var alpha = 1 - tick / 400;
+      for (var i = 0; i < G.length; i++) {
+        for (var j = i + 1; j < G.length; j++) {
+          var p = G[i], q = G[j], dx = q.x - p.x, dy = q.y - p.y;
+          var d2 = dx * dx + dy * dy || 0.01, d = Math.sqrt(d2);
+          var f = 30000 * (0.3 + 0.7 * alpha) / d2;
+          var min = p.r + q.r + 58;
+          /* labels sit under the dots and run sideways, so keep more room left-right */
+          var de = Math.sqrt(dx * dx * 0.3 + dy * dy);
+          if (de < min) { f += (min - de) * 0.25; }
+          dx /= d; dy /= d;
+          p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f;
+        }
+      }
+      for (var k = 0; k < L.length; k++) {
+        var s = L[k].s, t = L[k].t, ex = t.x - s.x, ey = t.y - s.y;
+        var dd = Math.sqrt(ex * ex + ey * ey) || 0.01, ff = (dd - 170) * 0.03 * alpha;
+        ex /= dd; ey /= dd;
+        s.vx += ex * ff; s.vy += ey * ff; t.vx -= ex * ff; t.vy -= ey * ff;
+      }
+      for (var m = 0; m < G.length; m++) {
+        var n = G[m];
+        n.vx += (CX - n.x) * 0.0015;
+        n.vy += (CY - n.y) * 0.004;
+        n.vx *= 0.6; n.vy *= 0.6;
+        n.x = Math.max(70, Math.min(W - 70, n.x + n.vx));
+        n.y = Math.max(40, Math.min(H - 50, n.y + n.vy));
+      }
+    }
+    for (var z = 0; z < G.length; z++) { G[z].hx = G[z].x; G[z].hy = G[z].y; }
+  }
+
+  function draw() {
+    for (var i = 0; i < G.length; i++) {
+      var n = G[i];
+      n.mark.setAttribute("transform", "translate(" + n.x.toFixed(1) + " " + n.y.toFixed(1) + ")");
+      for (var j = 0; j < n.texts.length; j++) {
+        var tx = n.texts[j];
+        tx.setAttribute("x", n.x.toFixed(1));
+        if (tx.classList.contains("sg-num")) { tx.setAttribute("y", n.y.toFixed(1)); continue; }
+        tx.setAttribute("text-anchor", "middle");
+        tx.setAttribute("dy", "1em");
+        tx.setAttribute("y", (n.y + n.r + 4).toFixed(1));
+        tx.removeAttribute("hidden");
+      }
+    }
+    for (var k = 0; k < L.length; k++) {
+      var s = L[k].s, t = L[k].t, mx = (s.x + t.x) / 2, my = (s.y + t.y) / 2;
+      var bx = mx - (t.y - s.y) * 0.12, by = my + (t.x - s.x) * 0.12;
+      L[k].el.setAttribute("d", "M" + s.x.toFixed(1) + " " + s.y.toFixed(1) + "Q" + bx.toFixed(1) + " " + by.toFixed(1) + " " + t.x.toFixed(1) + " " + t.y.toFixed(1));
+    }
+  }
+
+  var anim = null;
+  function moveTo(targets, ms) {
+    if (anim) { cancelAnimationFrame(anim); }
+    var from = G.map(function (n) { return [n.x, n.y]; });
+    if (reduce || !ms) {
+      for (var i = 0; i < G.length; i++) { G[i].x = targets[i][0]; G[i].y = targets[i][1]; }
+      draw(); return;
+    }
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) { t0 = ts; }
+      var u = Math.min(1, (ts - t0) / ms), e = 1 - Math.pow(1 - u, 3);
+      for (var i = 0; i < G.length; i++) {
+        G[i].x = from[i][0] + (targets[i][0] - from[i][0]) * e;
+        G[i].y = from[i][1] + (targets[i][1] - from[i][1]) * e;
+      }
+      draw();
+      if (u < 1) { anim = requestAnimationFrame(step); }
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  function home() { return G.map(function (n) { return [n.hx, n.hy]; }); }
+
+  function ring(list, rx, ry, start) {
+    var out = {};
+    for (var i = 0; i < list.length; i++) {
+      var ang = start + (i + 0.5) * 2 * Math.PI / list.length;
+      out[list[i].id] = [CX + rx * Math.cos(ang), CY + ry * Math.sin(ang), ang];
+    }
+    return out;
+  }
+
+  function focusOn(id) {
+    svg.classList.remove("is-focused");
+    if (!id) { moveTo(home(), 650); return; }
+    var sel = byId[id], first = sel.nb.slice(), seen = {};
+    seen[id] = true;
+    first.forEach(function (n) { seen[n.id] = true; });
+    var inner = ring(first, 230, 165, -Math.PI / 2 - Math.PI / Math.max(first.length, 1));
+    var second = [];
+    first.forEach(function (n) {
+      n.nb.forEach(function (m) { if (!seen[m.id]) { seen[m.id] = true; m.parent = inner[n.id][2]; second.push(m); } });
+    });
+    second.sort(function (p, q) { return p.parent - q.parent; });
+    var outer = ring(second, 390, 245, second.length ? second[0].parent - Math.PI / second.length : 0);
+    svg.classList.add("is-focused");
+    for (var e2 = 0; e2 < L.length; e2++) {
+      L[e2].el.classList.toggle("ring", !!(seen[L[e2].s.id] && seen[L[e2].t.id]));
+    }
+    moveTo(G.map(function (n) {
+      n.el.classList.toggle("ring2", !!outer[n.id]);
+      n.el.classList.toggle("far", !seen[n.id]);
+      n.far = !seen[n.id];
+      if (n.id === id) { return [CX, CY]; }
+      if (inner[n.id]) { return inner[n.id]; }
+      if (outer[n.id]) { return outer[n.id]; }
+      return [n.hx, n.hy];
+    }), 650);
+  }
+
+  simulate();
+  var start = G.map(function (n) { return [n.hx, n.hy]; });
+  for (var s0 = 0; s0 < G.length; s0++) { G[s0].x = CX + (G[s0].x - CX) * 0.05; G[s0].y = CY + (G[s0].y - CY) * 0.05; }
+  svg.classList.add("is-live");
+  moveTo(start, 900);
+
+
+  /* Category filter and search: skills that do not match fade, with their lines. */
+  function applyFilter() {
+    var shown = 0;
+    var match = {};
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n.classList.contains("sg-skill")) { continue; }
+      var ok = (cat === "all" || n.getAttribute("data-cat") === cat) &&
+        (!query || n.getAttribute("data-name").indexOf(query) !== -1);
+      n.classList.toggle("out", !ok);
+      if (ok) { shown++; match[n.getAttribute("data-id")] = true; }
+    }
+    for (var j = 0; j < edges.length; j++) {
+      edges[j].classList.toggle("out", !match[edges[j].getAttribute("data-s")]);
+    }
+    var filtered = cat !== "all" || query;
+    stats.textContent = filtered ? shown + " of " + stats.getAttribute("data-base").split(" ")[0] + " skills shown" : stats.getAttribute("data-base");
+  }
+
+  function show(id) {
+    var linked = {};
+    if (id) {
+      linked[id] = true;
+      for (var i = 0; i < edges.length; i++) {
+        var e = edges[i], p = e.getAttribute("data-p"), s = e.getAttribute("data-s");
+        var on = p === id || s === id;
+        e.classList.toggle("on", on);
+        if (on) { linked[p] = true; linked[s] = true; }
+      }
+    }
+    svg.classList.toggle("has-focus", !!id);
+    for (var j = 0; j < nodes.length; j++) {
+      var nid = nodes[j].getAttribute("data-id");
+      nodes[j].classList.toggle("on", !!linked[nid]);
+      nodes[j].setAttribute("aria-pressed", nid === pinned ? "true" : "false");
+    }
+    for (var k = 0; k < panels.length; k++) {
+      panels[k].hidden = panels[k].getAttribute("data-panel") !== (id || "none");
+    }
+  }
+
+  function toggle(id) {
+    pinned = pinned === id ? null : id;
+    show(pinned);
+    focusOn(pinned);
+  }
+
+  function moveTip(ev) {
+    var box = fig.getBoundingClientRect();
+    tip.style.left = Math.min(ev.clientX - box.left + 14, box.width - 260) + "px";
+    tip.style.top = (ev.clientY - box.top + 14) + "px";
+  }
+
+  for (var i = 0; i < nodes.length; i++) {
+    (function (node) {
+      var id = node.getAttribute("data-id");
+      node.addEventListener("mouseenter", function (ev) {
+        if (!pinned) { show(id); }
+        tip.textContent = node.getAttribute("data-tip");
+        tip.hidden = false;
+        moveTip(ev);
+      });
+      node.addEventListener("mousemove", moveTip);
+      node.addEventListener("mouseleave", function () {
+        tip.hidden = true;
+        if (!pinned) { show(null); }
+      });
+      node.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(id); });
+      node.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(id); }
+        if (ev.key === "Escape") { pinned = null; show(null); focusOn(null); }
+      });
+    })(nodes[i]);
+  }
+  svg.addEventListener("click", function () { if (pinned) { pinned = null; show(null); focusOn(null); } });
+
+  for (var f = 0; f < filters.length; f++) {
+    filters[f].addEventListener("click", function () {
+      cat = this.getAttribute("data-cat");
+      for (var g = 0; g < filters.length; g++) {
+        filters[g].setAttribute("aria-pressed", filters[g] === this ? "true" : "false");
+      }
+      applyFilter();
+    });
+  }
+  search.addEventListener("input", function () {
+    query = search.value.trim().toLowerCase();
+    applyFilter();
+  });
+  document.querySelector(".sg-toolbar").hidden = false;
+})();
+</script>

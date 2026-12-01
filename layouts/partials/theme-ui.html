@@ -21,6 +21,10 @@
       var on = buttons[i].getAttribute("data-theme-set") === pref;
       buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
+    var toggles = document.querySelectorAll("[data-theme-toggle]");
+    for (var k = 0; k < toggles.length; k++) {
+      toggles[k].setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    }
     try {
       localStorage.setItem("theme", pref);
     } catch (err) {}
@@ -29,6 +33,10 @@
   document.addEventListener("click", function (event) {
     var node = event.target;
     if (!node || !node.closest) {
+      return;
+    }
+    if (node.closest("[data-theme-toggle]")) {
+      apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       return;
     }
     var button = node.closest("[data-theme-set]");

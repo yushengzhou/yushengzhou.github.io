@@ -20,6 +20,8 @@ REQUIRED = [
     "zh/projects/index.html",
     "timeline/index.html",
     "zh/timeline/index.html",
+    "skills/index.html",
+    "zh/skills/index.html",
 ]
 MAIN_PAGES = REQUIRED[:]
 BADGE = {"en": "PLACEHOLDER", "zh": "占位"}
@@ -484,6 +486,7 @@ def home_taglines():
     """Taglines: every line is in the page for screen readers; the first shows without JS."""
     src = (ROOT / "data/profile.yaml").read_text(encoding="utf-8")
     block = src.split("taglines:", 1)[1] if "taglines:" in src else ""
+    block = re.split(r"^\S", block, maxsplit=1, flags=re.M)[0]
     for rel, lang in (("index.html", "en"), ("zh/index.html", "zh")):
         want = re.findall(rf'^\s+-?\s*{lang}:\s*"([^"]*)"', block, re.M)
         if not want:
@@ -515,6 +518,7 @@ def ac2_timeline_mobile():
             if not found or int(found.group(1)) < 44:
                 fail(f"{selector} needs {prop} of at least 44px")
     home, _ = load("index.html")
+    home = home[home.find("<main"):]  # the sidebar links to the email too
     if home.find("<h1") == -1 or home.find("mailto:") == -1:
         fail("homepage is missing the name or email")
     if home.find("<h1") > home.find("mailto:"):
@@ -659,6 +663,63 @@ def ac7_timeline_ci_surface():
             fail(f"missing i18n key {key}")
 
 
+def _front_matter(path):
+    text = path.read_text(encoding="utf-8")
+    return text.split("---", 2)[1]
+
+
+def projects_and_skills():
+    """Project pages: known skills, known papers, and a graph that matches the list."""
+    skills_src = (ROOT / "data/skills.yaml").read_text(encoding="utf-8")
+    skill_ids = re.findall(r"^- id: (\S+)$", skills_src, re.M)
+    if len(skill_ids) != len(set(skill_ids)):
+        fail("data/skills.yaml has duplicate ids")
+    dois = set(re.findall(r'^  doi: "([^"]+)"', (ROOT / "data/publications.yaml").read_text(encoding="utf-8"), re.M))
+    pages = sorted((ROOT / "content/projects").glob("*.en.md"))
+    pages = [p for p in pages if not p.name.startswith("_")]
+    if not pages:
+        fail("no project pages")
+    edges = 0
+    used = set()
+    for path in pages:
+        fm = _front_matter(path)
+        slug = path.name[: -len(".en.md")]
+        block = re.search(r"^skills:\n((?:  - .+\n)+)", fm, re.M)
+        if not block:
+            fail(f"{path.name} lists no skills")
+        ids = re.findall(r"^  - (\S+)$", block.group(1), re.M)
+        for sid in ids:
+            if sid not in skill_ids:
+                fail(f"{path.name} uses unknown skill {sid}")
+        ev = re.search(r"^evidence:\n((?:  [a-z-]+: .+\n)*)", fm, re.M)
+        for sid in re.findall(r"^  ([a-z-]+):", ev.group(1) if ev else "", re.M):
+            if sid not in ids:
+                fail(f"{path.name} has evidence for {sid}, which it does not list")
+        papers = re.search(r"^papers:\n((?:  - .+\n)*)", fm, re.M)
+        for doi in re.findall(r'^  - "([^"]+)"$', papers.group(1) if papers else "", re.M):
+            if doi not in dois:
+                fail(f"{path.name} cites {doi}, which is not in data/publications.yaml")
+            text, _ = load(f"projects/{slug}/index.html")
+            if f'data-id="{doi}"' not in text and f"data-id={doi}" not in text:
+                fail(f"projects/{slug}/ does not render paper {doi}")
+        edges += len(ids)
+        used.update(ids)
+    unused = set(skill_ids) - used
+    if unused:
+        fail(f"skills no project uses: {sorted(unused)}")
+    text, _ = load("skills/index.html")
+    if len(re.findall(r"<path[^>]*sg-edge", text)) != edges:
+        fail("skill graph edge count does not match the project front matter")
+    for sid in skill_ids:
+        if f"skill-{sid}" not in text:
+            fail(f"skills page has no table row for skill {sid}")
+    zh, _ = load("zh/projects/index.html")
+    for path in pages:
+        slug = path.name[: -len(".en.md")]
+        if f"/projects/{slug}/" not in zh:
+            fail(f"ZH projects page does not link {slug}")
+
+
 def main():
     if not PUBLIC.is_dir():
         fail("public/ is missing; build the site first")
@@ -692,8 +753,9 @@ def main():
         fail(f"ZH home toggle points to {pages['zh/index.html'].lang_href}")
     check_order("publications", pub_items(en_pubs), ordered)
     check_order("zh publications", pub_items(zh_pubs), ordered)
-    check_order("selected", pub_items(pages["index.html"]), selected)
-    check_order("zh selected", pub_items(pages["zh/index.html"]), selected)
+    for rel in ("index.html", "zh/index.html"):
+        if pub_items(pages[rel]):
+            fail(f"{rel} lists publications; the home page has none (ADR-0021)")
     for rel in ("publications/index.html", "zh/publications/index.html"):
         for item in pub_items(pages[rel]):
             if item["strong_text"] != "Yusheng Zhou":
@@ -701,12 +763,7 @@ def main():
     home_en, _ = load("index.html")
     if "mailto:yushengzhou29@hotmail.com" not in home_en:
         fail("home is missing the mailto link")
-    projects_en, projects_parser = load("projects/index.html")
-    if "No projects are listed yet." not in projects_en:
-        fail("EN projects page has no empty state")
-    projects_zh, _ = load("zh/projects/index.html")
-    if "尚未列出项目。" not in projects_zh:
-        fail("ZH projects page has no empty state")
+    _, projects_parser = load("projects/index.html")
     if pub_items(projects_parser):
         fail("projects page rendered publications")
     check_placeholders(pages)
@@ -719,6 +776,7 @@ def main():
     ac2_timeline_mobile()
     stays_strip()
     home_taglines()
+    projects_and_skills()
     ac3_timeline_filters()
     ac4_timeline_semantics()
     ac5_timeline_exclusions()

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<div class="prose">
+  {{ .Content }}
+</div>
+{{ $projects := partial "project-list-data.html" . }}
+{{ if $projects }}
+{{ if ne .Lang "en" }}<p class="meta">{{ i18n "projects_en_only" }}</p>{{ end }}
+<ul class="card-grid">
+  {{ range $projects }}{{ partial "project-card.html" (dict "page" .page "n" .n) }}{{ end }}
+</ul>
+<p><a class="more" href="{{ "skills/" | relLangURL }}">{{ i18n "see_skills" }}</a></p>
+{{ else }}
+<p class="empty">{{ i18n "projects_empty" }}</p>
+{{ end }}
+{{ end }}

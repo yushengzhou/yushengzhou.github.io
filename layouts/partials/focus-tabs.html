@@ -1,0 +1,14 @@
+{{ $page := . }}
+{{ with hugo.Data.profile.focus }}
+<section class="block focus" aria-labelledby="focus-heading">
+  <h2 id="focus-heading">{{ i18n "focus_heading" }}</h2>
+  <div class="tabs" data-tabs>
+    {{ range $i, $f := . }}
+    <section class="tab-panel" id="focus-{{ $i }}">
+      <h3 class="tab-title">{{ partial "loc.html" (dict "page" $page "value" $f.title) }}</h3>
+      <p>{{ partial "loc.html" (dict "page" $page "value" $f.text) }}</p>
+    </section>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
