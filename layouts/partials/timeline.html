@@ -63,14 +63,15 @@
   <h2 id="timeline-heading">{{ i18n "nav_timeline" }}</h2>
 {{ else }}
 <div data-timeline="full">
-  <div class="tl-filters" role="group" aria-label="{{ i18n "timeline_filters" }}">
-    <button type="button" data-tl-filter="all" aria-pressed="true">{{ i18n "filter_all" }}</button>
+  {{ partial "stays.html" $page }}
+  {{/* Single-choice filter; starts on Employment. Without JavaScript the
+       buttons stay hidden and every item shows. */}}
+  <div class="tl-filters" role="group" aria-label="{{ i18n "timeline_filters" }}" hidden>
+    <button type="button" data-tl-filter="position" aria-pressed="true">{{ i18n "filter_position" }}</button>
     <button type="button" data-tl-filter="education" aria-pressed="false">{{ i18n "filter_education" }}</button>
-    <button type="button" data-tl-filter="position" aria-pressed="false">{{ i18n "filter_position" }}</button>
     <button type="button" data-tl-filter="publication" aria-pressed="false">{{ i18n "filter_publication" }}</button>
     <button type="button" data-tl-filter="milestone" aria-pressed="false">{{ i18n "filter_milestone" }}</button>
   </div>
-  {{ partial "stays.html" $page }}
 {{ end }}
 <ol class="timeline">
   {{ range $items }}
@@ -92,18 +93,15 @@
       var on = buttons[i].getAttribute("data-tl-filter") === type;
       buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
-    var stays = root.querySelector("[data-stays]");
-    if (stays) {
-      if (type === "all") stays.removeAttribute("hidden");
-      else stays.setAttribute("hidden", "");
-    }
     var items = root.querySelectorAll("[data-tl-type]");
     for (i = 0; i < items.length; i++) {
-      var show = type === "all" || items[i].getAttribute("data-tl-type") === type;
+      var show = items[i].getAttribute("data-tl-type") === type;
       if (show) items[i].removeAttribute("hidden");
       else items[i].setAttribute("hidden", "");
     }
   }
+  root.querySelector(".tl-filters").hidden = false;
+  apply("position");
   var strip = root.querySelector(".stays-scroll");
   if (strip) strip.scrollLeft = strip.scrollWidth;
   root.addEventListener("click", function (event) {

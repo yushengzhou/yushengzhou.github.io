@@ -494,7 +494,11 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin: 0.5rem 0 1rem;
+  margin: 1.75rem 0 1rem;
+}
+
+.tl-filters[hidden] {
+  display: none;
 }
 
 .tl-filters button {
