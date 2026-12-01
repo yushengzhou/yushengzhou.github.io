@@ -9,7 +9,7 @@
     <span class="chips">
       {{ range $p.Params.skills }}
         {{ $id := . }}
-        {{ with index (where hugo.Data.skills "id" $id) 0 }}<span class="chip cat-{{ .category }}">{{ .short }}</span>{{ end }}
+        {{ with index (where hugo.Data.skills "id" $id) 0 }}<span class="chip">{{ partial "shape-icon.html" .category }}{{ .short }}</span>{{ end }}
       {{ end }}
     </span>
     {{ $np := len (default slice $p.Params.papers) }}

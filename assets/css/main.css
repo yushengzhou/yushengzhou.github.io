@@ -782,8 +782,8 @@ h4 {
   transition: opacity 0.15s;
 }
 
-.sg-skill circle {
-  fill: var(--cat);
+.sg-skill .mark {
+  fill: var(--use);
   stroke: var(--bg);
   stroke-width: 2;
 }
@@ -793,7 +793,7 @@ h4 {
   font-size: 15px;
 }
 
-.sg-project circle {
+.sg-project .mark {
   fill: var(--text);
   stroke: var(--bg);
   stroke-width: 3;
@@ -805,7 +805,7 @@ h4 {
   font-weight: 700;
 }
 
-.sg-node:focus-visible circle {
+.sg-node:focus-visible .mark {
   stroke: var(--focus);
   stroke-width: 4;
 }
@@ -820,11 +820,11 @@ h4 {
 
 .sg.has-focus .sg-edge.on {
   opacity: 1;
-  stroke: var(--cat);
+  stroke: var(--accent);
   stroke-width: 2.5;
 }
 
-.sg-node[aria-pressed="true"] circle {
+.sg-node[aria-pressed="true"] .mark {
   stroke: var(--text);
   stroke-width: 3;
 }
@@ -994,10 +994,13 @@ main h1 {
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   padding: 0.05rem 0.55rem;
-  border: 1px solid var(--cat);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  color: var(--cat);
+  color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.5;
 }
@@ -1229,18 +1232,18 @@ main h1 {
   border-radius: var(--radius);
 }
 
-.sg-project rect {
+.sg-project .mark {
   fill: var(--text);
   stroke: var(--bg);
   stroke-width: 3;
 }
 
-.sg-node[aria-pressed="true"] rect {
+.sg-node.sg-project[aria-pressed="true"] .mark {
   stroke: var(--accent);
   stroke-width: 4;
 }
 
-.sg-node:focus-visible rect {
+.sg-node.sg-project:focus-visible .mark {
   stroke: var(--focus);
   stroke-width: 4;
 }
@@ -1334,8 +1337,8 @@ main h1 {
   align-items: center;
   min-height: 2rem;
   padding: 0.15rem 0.75rem;
-  background: var(--cat);
-  border-color: var(--cat);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--bg);
   font-size: 0.85rem;
   text-decoration: none;
@@ -1395,7 +1398,7 @@ main h1 {
   fill: var(--bg);
 }
 
-.sg-project circle {
+.sg-project .mark {
   fill: var(--text);
   stroke: var(--bg);
   stroke-width: 3;
@@ -1420,4 +1423,71 @@ main h1 {
 
 .sg.is-focused .sg-node.on {
   opacity: 1;
+}
+
+/* Shapes carry the skill category; colour carries when a skill was last used. */
+:root {
+  --use-now: #2f6f6a;
+  --use-recent: #74aaa4;
+  --use-earlier: #b4b4ae;
+}
+
+[data-theme="dark"] {
+  --use-now: #6cc3b8;
+  --use-recent: #3e7d76;
+  --use-earlier: #5c5f66;
+}
+
+.use-now { --use: var(--use-now); }
+.use-recent { --use: var(--use-recent); }
+.use-earlier { --use: var(--use-earlier); }
+
+.shape-icon {
+  flex: none;
+  margin-right: 0.35rem;
+  vertical-align: -0.15em;
+  fill: currentColor;
+}
+
+.shape-icon .mark {
+  fill: currentColor;
+}
+
+.chip .shape-icon {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0;
+}
+
+.sg-legend2 {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sg-legend2 p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  margin: 0.2rem 0;
+}
+
+.sg-legend-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sg-lg {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sg-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  background: var(--use);
 }

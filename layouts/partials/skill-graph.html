@@ -17,7 +17,13 @@
     {{ range $projects }}
       {{ if in .page.Params.skills $sk.id }}{{ $s.Add "users" (slice .) }}{{ $s.Add "edges" 1 }}{{ end }}
     {{ end }}
-    {{ $s.Add "skills" (slice (dict "skill" $sk "users" ($s.Get "users"))) }}
+    {{ $s.Set "use" "earlier" }}
+    {{ range $s.Get "users" }}
+      {{ $end := string .page.Params.end }}
+      {{ if not $end }}{{ $s.Set "use" "now" }}
+      {{ else if and (ge (int (substr $end 0 4)) (sub now.Year 2)) (ne ($s.Get "use") "now") }}{{ $s.Set "use" "recent" }}{{ end }}
+    {{ end }}
+    {{ $s.Add "skills" (slice (dict "skill" $sk "users" ($s.Get "users") "use" ($s.Get "use"))) }}
   {{ end }}
 {{ end }}
 {{ $skills := $s.Get "skills" }}
@@ -39,8 +45,12 @@
   <input id="sg-search" type="search" placeholder="Find a skill…" aria-label="Find a skill" autocomplete="off">
   <div class="sg-filters" role="group" aria-label="Show one category">
     <button type="button" data-cat="all" aria-pressed="true">All</button>
-    {{ range $cats }}<button type="button" class="cat-{{ . }}" data-cat="{{ . }}" aria-pressed="false"><span class="sg-swatch" aria-hidden="true"></span>{{ title . }}</button>{{ end }}
+    {{ range $cats }}<button type="button" data-cat="{{ . }}" aria-pressed="false">{{ partial "shape-icon.html" . }}{{ title . }}</button>{{ end }}
   </div>
+</div>
+<div class="sg-legend2">
+  <p><span class="sg-legend-label">Shape</span> {{ range $cats }}<span class="sg-lg">{{ partial "shape-icon.html" . }}{{ title . }}</span>{{ end }}<span class="sg-lg">{{ partial "shape-icon.html" "project" }}Project</span></p>
+  <p><span class="sg-legend-label">Colour · last used</span> <span class="sg-lg use-now"><span class="sg-dot"></span>Ongoing project</span><span class="sg-lg use-recent"><span class="sg-dot"></span>{{ sub now.Year 2 }}–{{ now.Year }}</span><span class="sg-lg use-earlier"><span class="sg-dot"></span>Before {{ sub now.Year 2 }}</span> · size: number of projects</p>
 </div>
 <p class="sg-stats"><span id="sg-stats" data-base="{{ $ns }} skills · {{ $np }} projects · {{ $ne }} links">{{ $ns }} skills · {{ $np }} projects · {{ $ne }} links</span></p>
 <div class="sg-figure">
@@ -52,30 +62,30 @@
     {{ $b := index $pos (printf "s-%s" $sk.id) }}
     {{ range .users }}
       {{ $a := index $pos (printf "p-%s" .page.File.ContentBaseName) }}
-      <path class="sg-edge cat-{{ $sk.category }}" data-p="p-{{ .page.File.ContentBaseName }}" data-s="s-{{ $sk.id }}" d="M{{ printf "%.1f" $a.x }} {{ printf "%.1f" $a.y }}L{{ printf "%.1f" $b.x }} {{ printf "%.1f" $b.y }}"/>
+      <path class="sg-edge" data-p="p-{{ .page.File.ContentBaseName }}" data-s="s-{{ $sk.id }}" d="M{{ printf "%.1f" $a.x }} {{ printf "%.1f" $a.y }}L{{ printf "%.1f" $b.x }} {{ printf "%.1f" $b.y }}"/>
     {{ end }}
   {{ end }}
   </g>
   {{ range $skills }}
     {{ $sk := .skill }}
     {{ $b := index $pos (printf "s-%s" $sk.id) }}
-    {{ $r := add 5.0 (mul 2.5 (len .users)) }}
+    {{ $r := add 7.0 (mul 2.5 (len .users)) }}
     {{ $lr := add $r 8.0 }}
     {{ $lx := add $b.x (mul $lr $b.cos) }}
     {{ $ly := add $b.y (mul $lr $b.sin) }}
     {{ $anchor := "middle" }}{{ $dy := "0.35em" }}
     {{ if gt $b.cos 0.1 }}{{ $anchor = "start" }}{{ else if lt $b.cos -0.1 }}{{ $anchor = "end" }}{{ end }}
     {{ if gt $b.sin 0.9 }}{{ $dy = "0.9em" }}{{ else if lt $b.sin -0.9 }}{{ $dy = "-0.2em" }}{{ end }}
-    <g class="sg-node sg-skill cat-{{ $sk.category }}" data-id="s-{{ $sk.id }}" data-cat="{{ $sk.category }}" data-name="{{ lower (printf "%s %s" $sk.label $sk.short) }}" data-tip="{{ $sk.label }}: {{ $sk.what }}" tabindex="0" role="button" aria-pressed="false" aria-label="{{ $sk.label }}, {{ $sk.category }}, used in {{ len .users }} project{{ if ne (len .users) 1 }}s{{ end }}">
-      <circle cx="{{ printf "%.1f" $b.x }}" cy="{{ printf "%.1f" $b.y }}" r="{{ printf "%.1f" $r }}"/>
+    <g class="sg-node sg-skill use-{{ .use }}" data-id="s-{{ $sk.id }}" data-cat="{{ $sk.category }}" data-x="{{ printf "%.1f" $b.x }}" data-y="{{ printf "%.1f" $b.y }}" data-r="{{ printf "%.1f" $r }}" data-name="{{ lower (printf "%s %s" $sk.label $sk.short) }}" data-tip="{{ $sk.label }}: {{ $sk.what }}" tabindex="0" role="button" aria-pressed="false" aria-label="{{ $sk.label }}, {{ $sk.category }}, used in {{ len .users }} project{{ if ne (len .users) 1 }}s{{ end }}">
+      <g class="sg-mark" transform="translate({{ printf "%.1f" $b.x }} {{ printf "%.1f" $b.y }})">{{ partial "shape.html" (dict "cat" $sk.category "r" $r) | safeHTML }}</g>
       <text x="{{ printf "%.1f" $lx }}" y="{{ printf "%.1f" $ly }}" dy="{{ $dy }}" text-anchor="{{ $anchor }}">{{ $sk.short }}</text>
     </g>
   {{ end }}
   {{ range $projects }}
     {{ $id := printf "p-%s" .page.File.ContentBaseName }}
     {{ $a := index $pos $id }}
-    <g class="sg-node sg-project" data-id="{{ $id }}" data-tip="{{ .n }}. {{ .page.Title }}" tabindex="0" role="button" aria-pressed="false" aria-label="Project {{ .n }}: {{ .page.Title }}">
-      <circle cx="{{ printf "%.1f" $a.x }}" cy="{{ printf "%.1f" $a.y }}" r="20"/>
+    <g class="sg-node sg-project" data-id="{{ $id }}" data-x="{{ printf "%.1f" $a.x }}" data-y="{{ printf "%.1f" $a.y }}" data-r="19" data-tip="{{ .n }}. {{ .page.Title }}" tabindex="0" role="button" aria-pressed="false" aria-label="Project {{ .n }}: {{ .page.Title }}">
+      <g class="sg-mark" transform="translate({{ printf "%.1f" $a.x }} {{ printf "%.1f" $a.y }})">{{ partial "shape.html" (dict "cat" "project" "r" 19) | safeHTML }}</g>
       <text class="sg-num" x="{{ printf "%.1f" $a.x }}" y="{{ printf "%.1f" $a.y }}" dy="0.35em" text-anchor="middle">{{ .n }}</text>
       <text class="sg-plabel" x="{{ printf "%.1f" $a.x }}" y="{{ printf "%.1f" (add $a.y 20.0) }}" dy="1.1em" text-anchor="middle" hidden>{{ .page.Params.short }}</text>
     </g>
@@ -91,7 +101,7 @@
   {{ range $skills }}
   {{ $sk := .skill }}
   <div class="sg-detail" data-panel="s-{{ $sk.id }}" hidden>
-    <h3><span class="sg-swatch cat-{{ $sk.category }}" aria-hidden="true"></span>{{ $sk.label }}</h3>
+    <h3>{{ partial "shape-icon.html" $sk.category }} {{ $sk.label }}</h3>
     <p class="meta">{{ title $sk.category }} · {{ $sk.what }}</p>
     <ul>
       {{ range .users }}
@@ -126,7 +136,7 @@
         <tr id="skill-{{ .skill.id }}">
           <th scope="row">{{ .skill.label }}<span class="sg-what">{{ .skill.what }}</span></th>
           <td class="num">{{ len .users }}</td>
-          <td><span class="chips">{{ range .users }}<a class="chip chip-fill cat-{{ $c }}" href="{{ .page.RelPermalink }}">{{ .page.Params.short }}</a>{{ end }}</span></td>
+          <td><span class="chips">{{ range .users }}<a class="chip chip-fill" href="{{ .page.RelPermalink }}">{{ .page.Params.short }}</a>{{ end }}</span></td>
         </tr>
         {{ end }}
       {{ end }}
@@ -159,10 +169,10 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var G = [], byId = {}, L = [];
   for (var a = 0; a < nodes.length; a++) {
-    var el = nodes[a], c = el.querySelector("circle");
-    var g = { id: el.getAttribute("data-id"), el: el, c: c, texts: el.querySelectorAll("text"),
-      project: el.classList.contains("sg-project"), r: parseFloat(c.getAttribute("r")),
-      x: parseFloat(c.getAttribute("cx")), y: parseFloat(c.getAttribute("cy")), vx: 0, vy: 0, nb: [] };
+    var el = nodes[a];
+    var g = { id: el.getAttribute("data-id"), el: el, mark: el.querySelector(".sg-mark"), texts: el.querySelectorAll("text"),
+      project: el.classList.contains("sg-project"), r: parseFloat(el.getAttribute("data-r")),
+      x: parseFloat(el.getAttribute("data-x")), y: parseFloat(el.getAttribute("data-y")), vx: 0, vy: 0, nb: [] };
     G.push(g); byId[g.id] = g;
   }
   for (var b2 = 0; b2 < edges.length; b2++) {
@@ -207,7 +217,7 @@
   function draw() {
     for (var i = 0; i < G.length; i++) {
       var n = G[i];
-      n.c.setAttribute("cx", n.x.toFixed(1)); n.c.setAttribute("cy", n.y.toFixed(1));
+      n.mark.setAttribute("transform", "translate(" + n.x.toFixed(1) + " " + n.y.toFixed(1) + ")");
       for (var j = 0; j < n.texts.length; j++) {
         var tx = n.texts[j];
         tx.setAttribute("x", n.x.toFixed(1));

@@ -15,7 +15,7 @@
     {{ $id := . }}
     {{ with index (where hugo.Data.skills "id" $id) 0 }}
     <div>
-      <dt><span class="sg-swatch cat-{{ .category }}" aria-hidden="true"></span><a href="{{ "projects/" | relLangURL }}#skill-{{ .id }}">{{ .label }}</a></dt>
+      <dt>{{ partial "shape-icon.html" .category }} <a href="{{ "projects/" | relLangURL }}#skill-{{ .id }}">{{ .label }}</a></dt>
       <dd>{{ or (index $page.Params.evidence $id) .what }}</dd>
     </div>
     {{ end }}

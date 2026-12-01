@@ -23,3 +23,7 @@ Reviewing the first version of ADR-0020, the owner found the home page too busy,
 ## Addendum: network layout (2026-12-01)
 
 The owner found the ring layout scattered and asked for a divergent relation map in the style of ResearchRabbit. With JavaScript, the graph now settles into a force-directed network (deterministic: it starts from the server's ring, so every visit gets the same picture), with curved links and labelled project nodes. Selecting a node moves it to the centre, its direct links onto an inner ring and their links onto an outer ring; everything else fades out. Selecting it again, clicking the background or pressing Escape returns to the network. With `prefers-reduced-motion: reduce` the moves happen without animation. Without JavaScript the static ring stays.
+
+## Addendum: shapes for category, colour for recency (2026-12-01)
+
+All-round markers in category colours were confusing, so the owner asked for shapes instead of colours. Category is now the marker's shape (hexagon = language, circle = method, triangle = tool, diamond = field, star = working with people, rounded square = project; `layouts/partials/shape.html`). Colour now says when a skill was last used: in an ongoing project, within the last two years, or earlier (computed at build time from project end dates). Size still counts projects. Chips and tables use the same shape icons, and category colours are gone from the site.

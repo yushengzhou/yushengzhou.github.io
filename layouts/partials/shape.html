@@ -1,0 +1,27 @@
+{{/* A category marker centred on (0,0): circle = method, diamond = field,
+     triangle = tool, hexagon = language, star = working with people,
+     rounded square = project. Returns SVG markup. */}}
+{{ $r := float .r }}
+{{ $out := "" }}
+{{ if eq .cat "method" }}
+  {{ $out = printf `<circle class="mark" r="%.1f"/>` $r }}
+{{ else if eq .cat "domain" }}
+  {{ $k := mul $r 1.3 }}
+  {{ $out = printf `<path class="mark" d="M0 %.1fL%.1f 0L0 %.1fL%.1f 0Z"/>` (mul -1.0 $k) $k $k (mul -1.0 $k) }}
+{{ else if eq .cat "tool" }}
+  {{ $k := mul $r 1.35 }}
+  {{ $out = printf `<path class="mark" d="M0 %.1fL%.1f %.1fL%.1f %.1fZ"/>` (mul -1.0 $k) (mul $k 0.87) (mul $k 0.5) (mul $k -0.87) (mul $k 0.5) }}
+{{ else if eq .cat "language" }}
+  {{ $k := mul $r 1.15 }}
+  {{ $pts := slice }}
+  {{ range seq 0 5 }}{{ $a := mul (sub (mul 60.0 .) 90.0) (div math.Pi 180.0) }}{{ $pts = $pts | append (printf "%.1f %.1f" (mul $k (math.Cos $a)) (mul $k (math.Sin $a))) }}{{ end }}
+  {{ $out = printf `<path class="mark" d="M%sZ"/>` (delimit $pts "L") }}
+{{ else if eq .cat "soft" }}
+  {{ $k := mul $r 1.45 }}
+  {{ $pts := slice }}
+  {{ range seq 0 9 }}{{ $rr := cond (modBool . 2) $k (mul $k 0.48) }}{{ $a := mul (sub (mul 36.0 .) 90.0) (div math.Pi 180.0) }}{{ $pts = $pts | append (printf "%.1f %.1f" (mul $rr (math.Cos $a)) (mul $rr (math.Sin $a))) }}{{ end }}
+  {{ $out = printf `<path class="mark" d="M%sZ"/>` (delimit $pts "L") }}
+{{ else }}
+  {{ $out = printf `<rect class="mark" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/>` (mul -1.0 $r) (mul -1.0 $r) (mul 2.0 $r) (mul 2.0 $r) (mul $r 0.35) }}
+{{ end }}
+{{ return $out }}
