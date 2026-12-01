@@ -543,8 +543,12 @@ def ac3_timeline_filters():
         fail("timeline items are hidden without JS")
     if len(items) != len(_parse_timeline_rows()):
         fail("full timeline does not render every composed item")
-    if "data-tl-filter=all" not in text and 'data-tl-filter="all"' not in text:
+    if "data-tl-filter=position" not in text and 'data-tl-filter="position"' not in text:
         fail("timeline filters are missing")
+    if "data-tl-filter=all" in text or 'data-tl-filter="all"' in text:
+        fail("timeline has an All filter; the filter is single-choice from Employment (ADR-0022)")
+    if text.find("data-stays") > text.find("data-tl-filter"):
+        fail("the flag strip should sit above the timeline filters")
     if not re.search(r"<button\b[^>]*data-tl-filter", text):
         fail("timeline filters are not buttons")
     if not re.search(r"<script\b[^>]*>[\s\S]*data-tl-filter", text):
@@ -658,7 +662,7 @@ def ac7_timeline_ci_surface():
     zh_keys = _flat_keys(ROOT / "i18n/zh.yaml")
     if en_keys != zh_keys:
         fail(f"i18n key mismatch {set(en_keys) ^ set(zh_keys)}")
-    for key in ("nav_timeline", "full_timeline", "filter_all", "type_publication"):
+    for key in ("nav_timeline", "full_timeline", "filter_position", "type_publication"):
         if key not in en_keys:
             fail(f"missing i18n key {key}")
 
