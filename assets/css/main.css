@@ -1375,3 +1375,49 @@ main h1 {
     display: none;
   }
 }
+
+/* Network view of the skill graph (script on /skills/). */
+.sg.is-live .sg-edge {
+  fill: none;
+}
+
+.sg-edge {
+  fill: none;
+}
+
+.sg-project .sg-plabel {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sg-project .sg-num {
+  fill: var(--bg);
+}
+
+.sg-project circle {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.sg.is-focused .sg-node.far {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sg.is-focused .sg-edge.ring {
+  opacity: 0.45;
+}
+
+.sg.is-focused .sg-edge:not(.ring) {
+  opacity: 0;
+}
+
+.sg.is-focused .sg-node.ring2 {
+  opacity: 0.55;
+}
+
+.sg.is-focused .sg-node.on {
+  opacity: 1;
+}

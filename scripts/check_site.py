@@ -708,7 +708,7 @@ def projects_and_skills():
     if unused:
         fail(f"skills no project uses: {sorted(unused)}")
     text, _ = load("skills/index.html")
-    if len(re.findall(r"<line[^>]*sg-edge", text)) != edges:
+    if len(re.findall(r"<path[^>]*sg-edge", text)) != edges:
         fail("skill graph edge count does not match the project front matter")
     for sid in skill_ids:
         if f"skill-{sid}" not in text:

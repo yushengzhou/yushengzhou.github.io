@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed (2026-12-01)
 
 - Skills have their own page, `/skills/`, with search, a category filter, counts, the graph with tooltips and a detail panel, and "By area" tables (ADR-0021). The home page no longer lists selected publications. The sidebar has icon links (email, ORCID, LinkedIn) and a light/dark toggle.
+- The skill graph is a force-directed network; selecting a node opens its links out around it, ResearchRabbit-style (ADR-0021 addendum).
 - New look after the owner's Quarto workshop site: profile card docked on the left (a header bar on phones), white paper with a teal accent, Source Sans 3 (self-hosted) with serif names and titles (ADR-0020).
 - Home: a "What I work on" tab set replaces the Research interests list, and three selected project cards sit above the selected publications. No positions block (ADR-0014 still holds).
 - Projects are shown as cards with skill chips. The timeline keeps its flag strip and list; only its styling changes.

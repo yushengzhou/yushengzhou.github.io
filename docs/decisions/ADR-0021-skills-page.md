@@ -19,3 +19,7 @@ Reviewing the first version of ADR-0020, the owner found the home page too busy,
 - Without JavaScript the toolbar stays hidden, the graph is static and the area tables show one after another.
 - Skill and project text is English on `/zh/skills/` until the project pages are translated.
 - The site check now expects `skills/index.html` in both languages, reads the graph there, and fails if the home page lists publications.
+
+## Addendum: network layout (2026-12-01)
+
+The owner found the ring layout scattered and asked for a divergent relation map in the style of ResearchRabbit. With JavaScript, the graph now settles into a force-directed network (deterministic: it starts from the server's ring, so every visit gets the same picture), with curved links and labelled project nodes. Selecting a node moves it to the centre, its direct links onto an inner ring and their links onto an outer ring; everything else fades out. Selecting it again, clicking the background or pressing Escape returns to the network. With `prefers-reduced-motion: reduce` the moves happen without animation. Without JavaScript the static ring stays.
