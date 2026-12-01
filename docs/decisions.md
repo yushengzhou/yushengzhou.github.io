@@ -23,3 +23,4 @@ Accepted architecture decision records:
 - [ADR-0019](decisions/ADR-0019-projects-skill-graph.md) — Project pages and a server-drawn skill graph
 - [ADR-0020](decisions/ADR-0020-quarto-look.md) — Docked profile card and the Quarto workshop look
 - [ADR-0021](decisions/ADR-0021-skills-page.md) — Separate Skills page, sidebar icons, no publications on the home page
+- [ADR-0023](decisions/ADR-0023-project-figures.md) — One representative figure per project page

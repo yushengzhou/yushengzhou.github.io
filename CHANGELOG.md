@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed (2026-12-01)
 
+- Project pages can show one representative figure with caption and source (ADR-0023). The climate project is renamed to its grant, "Health impacts of hot and cold weather in people with or at risk for cardiovascular disease", and rewritten around the national patient survey, with the poster's winter-impacts chart. New skills: questionnaire survey design, data visualisation, REDCap.
 - Skills have their own page, `/skills/`, with search, a category filter, counts, the graph with tooltips and a detail panel, and "By area" tables (ADR-0021). The home page no longer lists selected publications. The sidebar has icon links (email, ORCID, LinkedIn) and a light/dark toggle.
 - The skill graph is a force-directed network; selecting a node opens its links out around it, ResearchRabbit-style (ADR-0021 addendum). Marker shape shows the skill category; colour shows the research theme (cardiovascular health, climate and environment, methods, across themes).
 - New look after the owner's Quarto workshop site: profile card docked on the left (a header bar on phones), white paper with a teal accent, Source Sans 3 (self-hosted) with serif names and titles (ADR-0020).
